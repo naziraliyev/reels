@@ -1,0 +1,12 @@
+setState 3 marta chaqirildi — const widget necha marta build bo'ladi? ⚡
+Seriya: Flutter middle #2 — performance intervyusida ko'p so'raladi
+✅ Javob: 1 marta. const Sarlavha() — kompilyatsiyada yaratilgan BITTA obyekt (identical → true)
+✅ Nega: Element.updateChild eski va yangi widget bir xil obyekt bo'lsa build'ni o'tkazib yuboradi
+✅ const'siz Sarlavha() — har build'da YANGI obyekt → 1 + 3 = 4 marta build
+⚠️ const Text('$son') → xato: Invalid constant value. const faqat barcha qiymatlar kompilyatsiyada ma'lum bo'lsa.
+💡 O'zgarmas qismni Widget _sarlavha() metodiga emas, alohida const widget class'ga ajrating.
+📌 Saqlab qo'ying — ro'yxat va animatsiyali ekranlarda ortiqcha rebuild'ni kamaytiradi.
+💬 Savol: const Padding ichidagi child ham const bo'lishi shartmi? Izohga yozing!
+👉 Har kuni Dasturlash, SQL va Flutter bo'yicha darslar — obuna bo'ling!
+
+#flutter #dart #flutterdev #flutteruz #const #performance #widget #setstate #dasturlash #dasturchi #mobiledev #uzbekistan

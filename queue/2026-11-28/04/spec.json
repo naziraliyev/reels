@@ -1,0 +1,126 @@
+{
+ "topic": "flutter-const-widget-rebuild-skip",
+ "lang": "dart",
+ "accent": "#4ade80",
+ "caption": "setState 3 marta chaqirildi — const widget necha marta build bo'ladi? ⚡\nSeriya: Flutter middle #2 — performance intervyusida ko'p so'raladi\n✅ Javob: 1 marta. const Sarlavha() — kompilyatsiyada yaratilgan BITTA obyekt (identical → true)\n✅ Nega: Element.updateChild eski va yangi widget bir xil obyekt bo'lsa build'ni o'tkazib yuboradi\n✅ const'siz Sarlavha() — har build'da YANGI obyekt → 1 + 3 = 4 marta build\n⚠️ const Text('$son') → xato: Invalid constant value. const faqat barcha qiymatlar kompilyatsiyada ma'lum bo'lsa.\n💡 O'zgarmas qismni Widget _sarlavha() metodiga emas, alohida const widget class'ga ajrating.\n📌 Saqlab qo'ying — ro'yxat va animatsiyali ekranlarda ortiqcha rebuild'ni kamaytiradi.\n💬 Savol: const Padding ichidagi child ham const bo'lishi shartmi? Izohga yozing!\n👉 Har kuni Dasturlash, SQL va Flutter bo'yicha darslar — obuna bo'ling!\n\n#flutter #dart #flutterdev #flutteruz #const #performance #widget #setstate #dasturlash #dasturchi #mobiledev #uzbekistan",
+ "scenes": [
+  {
+   "type": "hook",
+   "dur": 3.5,
+   "title": "Flutter middle",
+   "lines": [
+    "const widget",
+    "necha marta build?"
+   ],
+   "sub": "setState 3 marta: 1 yoki 4?",
+   "footer": "Performance intervyusida ko'p so'raladi"
+  },
+  {
+   "type": "code",
+   "dur": 7.5,
+   "title": "Savol",
+   "desc": [
+    "Tugma 3 marta bosildi (setState → son++)"
+   ],
+   "code": [
+    "class Sarlavha extends StatelessWidget {",
+    "  const Sarlavha({super.key});",
+    "  @override",
+    "  Widget build(BuildContext context) {",
+    "    print('Sarlavha build');",
+    "    return const Text(\"Do'kon\");",
+    "  }",
+    "}",
+    "// _HisobState.build ichida:",
+    "Column(children: [",
+    "  const Sarlavha(),",
+    "  Text('$son'),",
+    "])"
+   ],
+   "out_title": "Konsolda 'Sarlavha build' necha marta?",
+   "out": [
+    "~A) 4 marta     B) 1 marta"
+   ]
+  },
+  {
+   "type": "text",
+   "dur": 5.5,
+   "title": "Javob: B) 1 marta",
+   "lines": [
+    "Faqat birinchi build'da chiqadi.",
+    "setState Column'ni qayta quradi, lekin const Sarlavha() — o'sha-o'sha BITTA obyekt.",
+    "Flutter uni build qilmasdan o'tkazib yuboradi."
+   ]
+  },
+  {
+   "type": "code",
+   "dur": 7.5,
+   "title": "Nega? Ichki mexanizm",
+   "desc": [
+    "Element.updateChild (soddalashtirilgan)"
+   ],
+   "code": [
+    "// bir xil obyekt → build YO'Q",
+    "if (child.widget == newWidget) return child;",
+    "// yangi obyekt, tur bir xil → build QAYTA",
+    "if (Widget.canUpdate(child.widget, newWidget))",
+    "  child.update(newWidget);",
+    "",
+    "print(identical(const Sarlavha(),",
+    "                const Sarlavha()));",
+    "print(identical(Sarlavha(), Sarlavha()));"
+   ],
+   "out_title": "Natija:",
+   "out": [
+    "true",
+    "false",
+    "~const = kompilyatsiyada 1 ta obyekt"
+   ]
+  },
+  {
+   "type": "compare",
+   "dur": 7.5,
+   "title": "const bor va yo'q",
+   "bad_label": "const'siz → yangi obyekt: 4 marta",
+   "bad": [
+    "Column(children: [",
+    "  Sarlavha(),",
+    "  Text('$son'),",
+    "])"
+   ],
+   "good_label": "const → bitta obyekt: 1 marta",
+   "good": [
+    "Column(children: [",
+    "  const Sarlavha(),",
+    "  Text('$son'),",
+    "])"
+   ],
+   "note": "const Text('$son') → xato: Invalid constant value"
+  },
+  {
+   "type": "bullets",
+   "dur": 5,
+   "title": "Esda tuting",
+   "items": [
+    "const widget = bitta obyekt → build o'tkazib yuboriladi",
+    "const'siz — har setState'da yangi obyekt va qayta build",
+    "O'zgarmas qismni metodga emas, alohida const widget class'ga ajrating"
+   ]
+  },
+  {
+   "type": "cta",
+   "dur": 3,
+   "title": "Saqlab qo'ying",
+   "lines": [
+    "Seriya: Flutter middle #2",
+    "const = ortiqcha build yo'q"
+   ],
+   "box_title": "Obuna bo'ling",
+   "box_text": "Dasturlash  ·  SQL  ·  Flutter",
+   "footer": [
+    "Izohga yozing: const Padding ichidagi",
+    "child ham const bo'lishi shartmi?"
+   ]
+  }
+ ]
+}
