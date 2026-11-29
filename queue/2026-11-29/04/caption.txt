@@ -1,0 +1,12 @@
+3 ta await, har biri 1 soniya — jami 3 s mi yoki 1 s? ⏱️
+Seriya: Flutter/Dart middle #3 — async intervyusida ko'p so'raladi
+✅ Javob: 3 s. Har bir await funksiyani to'xtatadi — keyingi yukla() faqat oldingisi tugagach CHAQIRILADI
+✅ Nega: Future chaqirilgan zahoti ishni boshlaydi, await esa faqat kutadi. Avval hammasini chaqiring → keyin kuting = 1 s
+✅ To'g'ri: await Future.wait([...]) yoki Dart 3 da await (a(), b()).wait — har xil turlar uchun record
+⚠️ Xato: ids.forEach((id) async => await saqla(id)) — forEach Future'ni kutmaydi, 'tayyor' oldin chiqadi
+💡 So'rovlar bir-biriga bog'liq bo'lmasa — parallel; natija oldingisiga kerak bo'lsa — ketma-ket await.
+📌 Saqlab qo'ying — Flutter ekranlarini 2–3 barobar tez yuklaydi.
+💬 Savol: Future.wait ichida bitta so'rov xato bersa nima bo'ladi? Izohga yozing!
+👉 Har kuni Dasturlash, SQL va Flutter bo'yicha darslar — obuna bo'ling!
+
+#flutter #dart #flutterdev #flutteruz #async #await #future #dasturlash #dasturchi #mobiledev #uzbekistan

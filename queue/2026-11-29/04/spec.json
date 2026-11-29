@@ -1,0 +1,149 @@
+{
+ "topic": "dart-future-wait-parallel-await",
+ "lang": "dart",
+ "accent": "#a78bfa",
+ "caption": "3 ta await, har biri 1 soniya — jami 3 s mi yoki 1 s? ⏱️\nSeriya: Flutter/Dart middle #3 — async intervyusida ko'p so'raladi\n✅ Javob: 3 s. Har bir await funksiyani to'xtatadi — keyingi yukla() faqat oldingisi tugagach CHAQIRILADI\n✅ Nega: Future chaqirilgan zahoti ishni boshlaydi, await esa faqat kutadi. Avval hammasini chaqiring → keyin kuting = 1 s\n✅ To'g'ri: await Future.wait([...]) yoki Dart 3 da await (a(), b()).wait — har xil turlar uchun record\n⚠️ Xato: ids.forEach((id) async => await saqla(id)) — forEach Future'ni kutmaydi, 'tayyor' oldin chiqadi\n💡 So'rovlar bir-biriga bog'liq bo'lmasa — parallel; natija oldingisiga kerak bo'lsa — ketma-ket await.\n📌 Saqlab qo'ying — Flutter ekranlarini 2–3 barobar tez yuklaydi.\n💬 Savol: Future.wait ichida bitta so'rov xato bersa nima bo'ladi? Izohga yozing!\n👉 Har kuni Dasturlash, SQL va Flutter bo'yicha darslar — obuna bo'ling!\n\n#flutter #dart #flutterdev #flutteruz #async #await #future #dasturlash #dasturchi #mobiledev #uzbekistan",
+ "scenes": [
+  {
+   "type": "hook",
+   "dur": 3.5,
+   "title": "Dart middle",
+   "lines": [
+    "3 ta await:",
+    "3 soniya yoki 1?"
+   ],
+   "sub": "Har biri 1 soniya kutadi",
+   "footer": "Async intervyusida ko'p so'raladi"
+  },
+  {
+   "type": "code",
+   "dur": 6.5,
+   "title": "Savol",
+   "desc": [
+    "yukla() 1 soniyadan keyin javob beradi"
+   ],
+   "code": [
+    "Future<int> yukla(int n) async {",
+    "  await Future.delayed(Duration(seconds: 1));",
+    "  return n;",
+    "}",
+    "",
+    "final sw = Stopwatch()..start();",
+    "final a = await yukla(1);",
+    "final b = await yukla(2);",
+    "final c = await yukla(3);",
+    "print('${sw.elapsed.inSeconds} s');"
+   ],
+   "out_title": "Konsolda nima chiqadi?",
+   "out": [
+    "~A) 1 s     B) 3 s"
+   ]
+  },
+  {
+   "type": "text",
+   "dur": 4.5,
+   "title": "Javob: B) 3 s",
+   "lines": [
+    "await funksiyani to'xtatadi.",
+    "Keyingi yukla() faqat oldingisi tugagach CHAQIRILADI: 1 + 1 + 1 = 3 s."
+   ]
+  },
+  {
+   "type": "code",
+   "dur": 6,
+   "title": "Nega? Future darhol boshlanadi",
+   "desc": [
+    "await ishni boshlamaydi — faqat kutadi"
+   ],
+   "code": [
+    "final sw = Stopwatch()..start();",
+    "// ish chaqirilgan zahoti boshlanadi:",
+    "final fa = yukla(1);",
+    "final fb = yukla(2);",
+    "",
+    "// endi ikkalasi bir vaqtda kutyapti",
+    "final a = await fa;",
+    "final b = await fb;",
+    "print('${sw.elapsed.inSeconds} s');"
+   ],
+   "out_title": "Natija:",
+   "out": [
+    "1 s"
+   ]
+  },
+  {
+   "type": "code",
+   "dur": 6.5,
+   "title": "To'g'ri usul: Future.wait",
+   "desc": [
+    "Avval hammasini chaqiring → keyin bir marta kuting"
+   ],
+   "code": [
+    "final r = await Future.wait(",
+    "    [yukla(1), yukla(2), yukla(3)]);",
+    "print(r);",
+    "",
+    "// Flutter, Dart 3: har xil tur → record",
+    "// 0.8 s va 1.2 s → jami 1.2 s (2 s emas)",
+    "final (user, buyurtma) = await (",
+    "  api.user(),",
+    "  api.buyurtmalar(),",
+    ").wait;",
+    "if (!mounted) return;",
+    "setState(() => _user = user);"
+   ],
+   "out_title": "Natija:",
+   "out": [
+    "[1, 2, 3]",
+    "~1 s dan keyin (3 s emas)"
+   ]
+  },
+  {
+   "type": "compare",
+   "dur": 6,
+   "title": "Ko'p uchraydigan xato",
+   "bad_label": "Xato: forEach kutmaydi",
+   "bad": [
+    "ids.forEach((id) async {",
+    "  await saqla(id);",
+    "});",
+    "print('tayyor');",
+    "!→ 'tayyor' saqlashdan OLDIN"
+   ],
+   "good_label": "To'g'ri",
+   "good": [
+    "await Future.wait(ids.map(saqla));",
+    "// yoki ketma-ket:",
+    "for (final id in ids) {",
+    "  await saqla(id);",
+    "}"
+   ],
+   "note": "forEach qaytgan Future'larni tashlab yuboradi"
+  },
+  {
+   "type": "bullets",
+   "dur": 5,
+   "title": "Esda tuting",
+   "items": [
+    "Future chaqirilganda boshlanadi, await faqat kutadi",
+    "Mustaqil so'rovlar → Future.wait (parallel)",
+    "Natija oldingisiga kerak bo'lsa → ketma-ket await"
+   ]
+  },
+  {
+   "type": "cta",
+   "dur": 3,
+   "title": "Saqlab qo'ying",
+   "lines": [
+    "Ekranlaringiz",
+    "2–3 barobar tez yuklanadi"
+   ],
+   "box_title": "Obuna bo'ling",
+   "box_text": "Dasturlash  ·  SQL  ·  Flutter",
+   "footer": [
+    "Izohda yozing: Future.wait'da",
+    "1 ta so'rov xato bersa?"
+   ]
+  }
+ ]
+}
