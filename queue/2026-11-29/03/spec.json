@@ -1,0 +1,150 @@
+{
+ "topic": "python-property-getter-setter-descriptor",
+ "lang": "python",
+ "accent": "#38bdf8",
+ "caption": "m.narx = -500 — Python'da buni qanday taqiqlaysiz? 🛡️\nSeriya: Python o'rta daraja #13 — @property\n✅ @property — metod, lekin atributdek o'qiladi: m.narx (qavssiz)\n✅ @narx.setter — yozishdan oldin tekshiradi: m.narx = -5 → ValueError\n✅ Qiymat self._narx da saqlanadi: vars(m) → {'_narx': 500}\n✅ Setter'siz property — faqat o'qish: s.jami = 0 → AttributeError\n⚠️ Setter ichida self.narx = v yozsangiz → RecursionError. To'g'ri: self._narx = v\n📌 Saqlab qo'ying — Java'dagi get_narx()/set_narx() Python'da kerak emas.\n💬 Savol: property ichida return self.narx yozilsa nima bo'ladi? Izohga yozing!\n👉 Har kuni Dasturlash, SQL va Flutter bo'yicha darslar — obuna bo'ling!\n\n#python #pythonintervyu #property #oop #dasturlash #dasturchi #backend #programming #pythonuz #uzbekistan",
+ "scenes": [
+  {
+   "type": "hook",
+   "dur": 3.4,
+   "title": "Python o'rta daraja",
+   "lines": [
+    "m.narx = -500",
+    "qanday",
+    "taqiqlaysiz?"
+   ],
+   "sub": "@property — getter va setter",
+   "footer": "Real ish va intervyu · 40 soniyada"
+  },
+  {
+   "type": "text",
+   "dur": 4.6,
+   "title": "Tushuncha",
+   "lines": [
+    "@property — metod, lekin atributdek o'qiladi: m.narx (qavssiz).",
+    "@narx.setter — m.narx = v yozilganda ishlaydi va qiymatni tekshiradi."
+   ]
+  },
+  {
+   "type": "code",
+   "dur": 7.2,
+   "title": "Oddiy misol: narx tekshiruvi",
+   "desc": [
+    "Qiymat self._narx da saqlanadi"
+   ],
+   "code": [
+    "class Mahsulot:",
+    "    def __init__(self, narx):",
+    "        self.narx = narx  # setter ishlaydi",
+    "",
+    "    @property",
+    "    def narx(self):",
+    "        return self._narx",
+    "",
+    "    @narx.setter",
+    "    def narx(self, v):",
+    "        if v < 0:",
+    "            raise ValueError(\"narx manfiy\")",
+    "        self._narx = v"
+   ],
+   "out_title": "m = Mahsulot(500); m.narx = -5",
+   "out": [
+    "~500",
+    "!ValueError: narx manfiy"
+   ]
+  },
+  {
+   "type": "code",
+   "dur": 5.8,
+   "title": "Nega ishlaydi? (ichki mexanizm)",
+   "desc": [
+    "m.narx o'qilsa, Python avval klassdan",
+    "property topadi → getter'ni chaqiradi"
+   ],
+   "code": [
+    "print(type(Mahsulot.narx))  # klassda",
+    "print(vars(m))  # obyektda faqat _narx"
+   ],
+   "out_title": "Natija:",
+   "out": [
+    "~<class 'property'>",
+    "~{'_narx': 500}"
+   ]
+  },
+  {
+   "type": "code",
+   "dur": 6.8,
+   "title": "Amaliy: hisoblanadigan maydon",
+   "desc": [
+    "Setter yo'q → faqat o'qish uchun"
+   ],
+   "code": [
+    "class Savat:",
+    "    def __init__(self, narx, soni):",
+    "        self.narx, self.soni = narx, soni",
+    "",
+    "    @property",
+    "    def jami(self):",
+    "        return self.narx * self.soni",
+    "",
+    "s = Savat(500, 3)",
+    "print(s.jami)   # 1500",
+    "s.soni = 4",
+    "print(s.jami)   # doim yangi",
+    "s.jami = 0"
+   ],
+   "out_title": "Natija:",
+   "out": [
+    "~1500",
+    "~2000",
+    "!AttributeError: property 'jami'",
+    "!of 'Savat' object has no setter"
+   ]
+  },
+  {
+   "type": "compare",
+   "dur": 6.0,
+   "title": "Ko'p uchraydigan xato",
+   "bad_label": "self.narx — cheksiz rekursiya",
+   "bad": [
+    "@narx.setter",
+    "def narx(self, v):",
+    "    self.narx = v",
+    "# setter o'zini chaqiradi",
+    "# RecursionError"
+   ],
+   "good_label": "self._narx — saqlash",
+   "good": [
+    "@narx.setter",
+    "def narx(self, v):",
+    "    self._narx = v"
+   ],
+   "note": "Nega? self.narx = v yana setter'ni chaqiradi"
+  },
+  {
+   "type": "bullets",
+   "dur": 4.6,
+   "title": "Esda tuting",
+   "items": [
+    "@property — o'qish, @x.setter — tekshirib yozish",
+    "Qiymatni self._x da saqlang, self.x da emas",
+    "Setter'siz property = faqat o'qish (jami)"
+   ]
+  },
+  {
+   "type": "cta",
+   "dur": 3,
+   "title": "Saqlab qo'ying",
+   "lines": [
+    "Seriya: Python o'rta daraja #13",
+    "@property: getter va setter"
+   ],
+   "box_title": "Obuna bo'ling",
+   "box_text": "Dasturlash  ·  SQL  ·  Flutter",
+   "footer": [
+    "Izohda: getter'da return self.narx",
+    "yozilsa nima bo'ladi?"
+   ]
+  }
+ ]
+}

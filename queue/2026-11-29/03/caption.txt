@@ -1,0 +1,12 @@
+m.narx = -500 — Python'da buni qanday taqiqlaysiz? 🛡️
+Seriya: Python o'rta daraja #13 — @property
+✅ @property — metod, lekin atributdek o'qiladi: m.narx (qavssiz)
+✅ @narx.setter — yozishdan oldin tekshiradi: m.narx = -5 → ValueError
+✅ Qiymat self._narx da saqlanadi: vars(m) → {'_narx': 500}
+✅ Setter'siz property — faqat o'qish: s.jami = 0 → AttributeError
+⚠️ Setter ichida self.narx = v yozsangiz → RecursionError. To'g'ri: self._narx = v
+📌 Saqlab qo'ying — Java'dagi get_narx()/set_narx() Python'da kerak emas.
+💬 Savol: property ichida return self.narx yozilsa nima bo'ladi? Izohga yozing!
+👉 Har kuni Dasturlash, SQL va Flutter bo'yicha darslar — obuna bo'ling!
+
+#python #pythonintervyu #property #oop #dasturlash #dasturchi #backend #programming #pythonuz #uzbekistan
