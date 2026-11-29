@@ -1,0 +1,146 @@
+{
+ "topic": "python-iterator-protocol-iter-next",
+ "lang": "python",
+ "accent": "#a78bfa",
+ "caption": "for x in sonlar — Python ichida aslida nima qiladi? 🔄\nSeriya: Python o'rta daraja #11 — iterator protokoli\n✅ for = iter(obyekt) → next() qayta-qayta → StopIteration chiqsa sikl to'xtaydi\n✅ Iterable (list, str, dict) — __iter__ bor; iterator — __next__ bor va BIR MARTALIK: tugagach bo'sh\n⚠️ O'z klassingizda __iter__ da return self yozsangiz, 2-sikl bo'sh chiqadi: [3, 2, 1] []\n✅ Yechim: __iter__ ichida yield — har safar yangi iterator\n📌 Saqlab qo'ying — intervyuda \"iterable va iterator farqi?\" deb ko'p so'raladi.\n💬 Savol: it = iter([1, 2]); print(list(it), list(it)) — nima chiqadi? Izohga yozing!\n👉 Har kuni Dasturlash, SQL va Flutter bo'yicha darslar — obuna bo'ling!\n\n#python #pythonintervyu #iterator #generator #dasturlash #dasturchi #backend #programming #pythonuz #uzbekistan",
+ "scenes": [
+  {
+   "type": "hook",
+   "dur": 3.4,
+   "title": "Python o'rta daraja",
+   "lines": [
+    "for x in sonlar —",
+    "Python ichida",
+    "nima qiladi?"
+   ],
+   "sub": "Iterator protokoli — intervyu savoli",
+   "footer": "Real ish va intervyu · 40 soniyada"
+  },
+  {
+   "type": "text",
+   "dur": 4.6,
+   "title": "Tushuncha",
+   "lines": [
+    "Iterable — aylanib chiqsa bo'ladigan obyekt: list, str, dict. iter() undan iterator oladi.",
+    "Iterator — next() har chaqirilganda keyingi elementni beradi. Tugasa — StopIteration."
+   ]
+  },
+  {
+   "type": "code",
+   "dur": 6.0,
+   "title": "Qo'lda aylanib chiqamiz",
+   "desc": [
+    "iter() → __iter__,  next() → __next__"
+   ],
+   "code": [
+    "s = [10, 20]",
+    "it = iter(s)     # s.__iter__()",
+    "print(next(it))  # it.__next__()",
+    "print(next(it))",
+    "print(next(it))  # elementlar tugadi"
+   ],
+   "out_title": "Natija:",
+   "out": [
+    "~10",
+    "~20",
+    "!StopIteration"
+   ]
+  },
+  {
+   "type": "code",
+   "dur": 6.2,
+   "title": "for sikli aslida shu",
+   "desc": [
+    "for o'zi iter() + next() chaqiradi",
+    "va StopIteration'ni jim ushlaydi"
+   ],
+   "code": [
+    "it = iter(s)",
+    "while True:",
+    "    try:",
+    "        x = next(it)",
+    "    except StopIteration:",
+    "        break  # sikl tugadi",
+    "    print(x)"
+   ],
+   "out_title": "Natija:",
+   "out": [
+    "~10",
+    "~20"
+   ]
+  },
+  {
+   "type": "code",
+   "dur": 6.8,
+   "title": "Amaliy: o'z iterable klassingiz",
+   "desc": [
+    "__iter__ ichida yield — har safar yangi iterator"
+   ],
+   "code": [
+    "class Sanoq:",
+    "    def __init__(self, n):",
+    "        self.n = n",
+    "    def __iter__(self):",
+    "        k = self.n",
+    "        while k > 0:",
+    "            yield k",
+    "            k -= 1",
+    "",
+    "s = Sanoq(3)",
+    "print(list(s), list(s))"
+   ],
+   "out_title": "Natija:",
+   "out": [
+    "~[3, 2, 1] [3, 2, 1]"
+   ]
+  },
+  {
+   "type": "compare",
+   "dur": 6.4,
+   "title": "Ko'p uchraydigan xato",
+   "bad_label": "return self — 2-sikl bo'sh",
+   "bad": [
+    "def __iter__(self):",
+    "    return self",
+    "def __next__(self):",
+    "    ...  # k ni kamaytiradi",
+    "# list(s), list(s)",
+    "# [3, 2, 1] []"
+   ],
+   "good_label": "yield — har safar yangi",
+   "good": [
+    "def __iter__(self):",
+    "    k = self.n",
+    "    while k > 0:",
+    "        yield k",
+    "        k -= 1"
+   ],
+   "note": "Nega? Iterator bir martalik — tugagach bo'sh qoladi"
+  },
+  {
+   "type": "bullets",
+   "dur": 4.6,
+   "title": "Esda tuting",
+   "items": [
+    "for = iter() + next() + StopIteration",
+    "Iterator bir martalik: tugagach list(it) → []",
+    "O'z klassingizda __iter__ ichida yield yozing"
+   ]
+  },
+  {
+   "type": "cta",
+   "dur": 3,
+   "title": "Saqlab qo'ying",
+   "lines": [
+    "Seriya: Python o'rta daraja #11",
+    "Iterable vs iterator"
+   ],
+   "box_title": "Obuna bo'ling",
+   "box_text": "Dasturlash  ·  SQL  ·  Flutter",
+   "footer": [
+    "Izohda: it = iter([1, 2])",
+    "list(it), list(it) — nima chiqadi?"
+   ]
+  }
+ ]
+}

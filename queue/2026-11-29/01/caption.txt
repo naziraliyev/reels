@@ -1,0 +1,11 @@
+for x in sonlar — Python ichida aslida nima qiladi? 🔄
+Seriya: Python o'rta daraja #11 — iterator protokoli
+✅ for = iter(obyekt) → next() qayta-qayta → StopIteration chiqsa sikl to'xtaydi
+✅ Iterable (list, str, dict) — __iter__ bor; iterator — __next__ bor va BIR MARTALIK: tugagach bo'sh
+⚠️ O'z klassingizda __iter__ da return self yozsangiz, 2-sikl bo'sh chiqadi: [3, 2, 1] []
+✅ Yechim: __iter__ ichida yield — har safar yangi iterator
+📌 Saqlab qo'ying — intervyuda "iterable va iterator farqi?" deb ko'p so'raladi.
+💬 Savol: it = iter([1, 2]); print(list(it), list(it)) — nima chiqadi? Izohga yozing!
+👉 Har kuni Dasturlash, SQL va Flutter bo'yicha darslar — obuna bo'ling!
+
+#python #pythonintervyu #iterator #generator #dasturlash #dasturchi #backend #programming #pythonuz #uzbekistan
