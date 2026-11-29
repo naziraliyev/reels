@@ -1,0 +1,140 @@
+{
+ "topic": "python-is-vs-eq-int-cache-none",
+ "lang": "python",
+ "accent": "#38bdf8",
+ "caption": "256 is 256 → True, 257 is 257 → False?! 🤯\nSeriya: Python o'rta daraja #12 — is va == farqi\n✅ == qiymatni solishtiradi (__eq__), is — ikkalasi BITTA obyektmi (id bir xilmi)\n✅ CPython -5..256 oralig'idagi butun sonlarni oldindan yaratib keshlaydi → 256 doim bitta obyekt, 257 esa har safar yangi\n⚠️ if x is 1000 / if ism is \"admin\" — xato (SyntaxWarning). Sonlar va matnlar uchun faqat ==\n✅ is faqat None (va True/False) uchun: if x is None — __eq__ uni aldab qo'ya olmaydi\n📌 Saqlab qo'ying — intervyuda \"is va == farqi?\" eng ko'p so'raladigan savollardan.\n💬 Savol: a = [1]; b = a; a += [2]; print(a is b) — nima chiqadi? Izohga yozing!\n👉 Har kuni Dasturlash, SQL va Flutter bo'yicha darslar — obuna bo'ling!\n\n#python #pythonintervyu #pythonuz #dasturlash #dasturchi #backend #programming #coding #intervyu #uzbekistan",
+ "scenes": [
+  {
+   "type": "hook",
+   "dur": 3.2,
+   "title": "Python intervyu",
+   "lines": [
+    "256 is 256 → True",
+    "257 is 257 → ?"
+   ],
+   "sub": "is va == farqi — o'rta daraja quiz",
+   "footer": "Javobni 3 soniyada toping"
+  },
+  {
+   "type": "code",
+   "dur": 6.0,
+   "title": "Natija nima?",
+   "desc": [
+    "int(\"...\") — son dastur ishlaganda yaratiladi"
+   ],
+   "code": [
+    "a = int(\"256\")",
+    "b = int(\"256\")",
+    "print(a is b)",
+    "",
+    "x = int(\"257\")",
+    "y = int(\"257\")",
+    "print(x is y, x == y)"
+   ],
+   "out_title": "Natija:",
+   "out": [
+    "~True",
+    "~False True"
+   ]
+  },
+  {
+   "type": "text",
+   "dur": 5.2,
+   "title": "Nega?",
+   "lines": [
+    "== qiymatni solishtiradi (__eq__). is — ikkalasi BITTA obyektmi, ya'ni id bir xilmi.",
+    "CPython -5..256 sonlarini oldindan yaratib keshlaydi: 256 doim bitta obyekt, 257 esa har safar yangi."
+   ]
+  },
+  {
+   "type": "code",
+   "dur": 5.8,
+   "title": "Ro'yxatlarda yaqqol ko'rinadi",
+   "desc": [
+    "Qiymat bir xil ≠ obyekt bir xil"
+   ],
+   "code": [
+    "a = [1, 2]",
+    "b = [1, 2]   # yangi obyekt",
+    "c = a        # xuddi shu obyekt",
+    "print(a == b, a is b)",
+    "print(a is c, id(a) == id(c))"
+   ],
+   "out_title": "Natija:",
+   "out": [
+    "~True False",
+    "~True True"
+   ]
+  },
+  {
+   "type": "code",
+   "dur": 6.2,
+   "title": "Amaliy: nega is None?",
+   "desc": [
+    "__eq__ ni har kim qayta yoza oladi,",
+    "is esa aldanmaydi"
+   ],
+   "code": [
+    "class Hammasi:",
+    "    def __eq__(self, o):",
+    "        return True",
+    "",
+    "h = Hammasi()",
+    "print(h == None, h is None)"
+   ],
+   "out_title": "Natija:",
+   "out": [
+    "~True False"
+   ]
+  },
+  {
+   "type": "compare",
+   "dur": 5.8,
+   "title": "Ko'p uchraydigan xato",
+   "bad_label": "is bilan son / matn",
+   "bad": [
+    "if x is 1000:",
+    "    ...",
+    "if ism is \"admin\":",
+    "    ...",
+    "# ikkalasi ham SyntaxWarning:",
+    "# \"is\" with a literal"
+   ],
+   "good_label": "to'g'ri",
+   "good": [
+    "if x == 1000:",
+    "    ...",
+    "if ism == \"admin\":",
+    "    ...",
+    "if natija is None:",
+    "    ..."
+   ],
+   "note": "Kesh — CPython tafsiloti, unga tayanmang"
+  },
+  {
+   "type": "bullets",
+   "dur": 4.8,
+   "title": "Esda tuting",
+   "items": [
+    "== — qiymat, is — bitta obyektmi (id)",
+    "-5..256 keshi tufayli is ba'zan True",
+    "is faqat None, True, False uchun"
+   ]
+  },
+  {
+   "type": "cta",
+   "dur": 3,
+   "title": "Saqlab qo'ying",
+   "lines": [
+    "Seriya: Python o'rta daraja #12",
+    "is vs =="
+   ],
+   "box_title": "Obuna bo'ling",
+   "box_text": "Dasturlash  ·  SQL  ·  Flutter",
+   "footer": [
+    "Izohda: a = [1]; b = a; a += [2]",
+    "print(a is b) — nima chiqadi?"
+   ]
+  }
+ ]
+}

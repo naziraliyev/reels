@@ -1,0 +1,11 @@
+256 is 256 → True, 257 is 257 → False?! 🤯
+Seriya: Python o'rta daraja #12 — is va == farqi
+✅ == qiymatni solishtiradi (__eq__), is — ikkalasi BITTA obyektmi (id bir xilmi)
+✅ CPython -5..256 oralig'idagi butun sonlarni oldindan yaratib keshlaydi → 256 doim bitta obyekt, 257 esa har safar yangi
+⚠️ if x is 1000 / if ism is "admin" — xato (SyntaxWarning). Sonlar va matnlar uchun faqat ==
+✅ is faqat None (va True/False) uchun: if x is None — __eq__ uni aldab qo'ya olmaydi
+📌 Saqlab qo'ying — intervyuda "is va == farqi?" eng ko'p so'raladigan savollardan.
+💬 Savol: a = [1]; b = a; a += [2]; print(a is b) — nima chiqadi? Izohga yozing!
+👉 Har kuni Dasturlash, SQL va Flutter bo'yicha darslar — obuna bo'ling!
+
+#python #pythonintervyu #pythonuz #dasturlash #dasturchi #backend #programming #coding #intervyu #uzbekistan
