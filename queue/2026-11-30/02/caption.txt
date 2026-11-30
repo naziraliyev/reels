@@ -1,0 +1,12 @@
+t = (1, [2]); t[1] += [3] — xato mi yoki o'zgaradimi? Javob: IKKALASI HAM! 🤯
+Seriya: Python o'rta daraja #15 — += va + farqi
+✅ Ro'yxatda a += [x] bu a.__iadd__([x]) — eski obyektni JOYIDA o'zgartiradi (extend kabi)
+✅ a = a + [x] esa har doim YANGI ro'yxat yaratadi
+⚠️ t[1] += [3] 3 qadam: o'qish → ro'yxat joyida o'zgaradi → t[1] = ... tuple'ga yozish → TypeError. Lekin ro'yxat allaqachon [2, 3]!
+✅ Funksiyada savat += [x] chaqiruvchining ro'yxatini ham o'zgartiradi, savat = savat + [x] — yo'q
+✅ int, str, tuple o'zgarmas → ularda += doim yangi obyekt
+📌 Saqlab qo'ying — bu savol intervyuda Python'ni chuqur bilishni tekshiradi.
+💬 Savol: s = "ab"; t = s; s += "c"; print(t) — nima chiqadi? Izohga yozing!
+👉 Har kuni Dasturlash, SQL va Flutter bo'yicha darslar — obuna bo'ling!
+
+#python #pythonintervyu #pythonuz #dasturlash #dasturchi #backend #programming #coding #intervyu #uzbekistan

@@ -1,0 +1,137 @@
+{
+ "topic": "python-iadd-tuple-list-plus-equals",
+ "lang": "python",
+ "accent": "#fb923c",
+ "caption": "t = (1, [2]); t[1] += [3] — xato mi yoki o'zgaradimi? Javob: IKKALASI HAM! 🤯\nSeriya: Python o'rta daraja #15 — += va + farqi\n✅ Ro'yxatda a += [x] bu a.__iadd__([x]) — eski obyektni JOYIDA o'zgartiradi (extend kabi)\n✅ a = a + [x] esa har doim YANGI ro'yxat yaratadi\n⚠️ t[1] += [3] 3 qadam: o'qish → ro'yxat joyida o'zgaradi → t[1] = ... tuple'ga yozish → TypeError. Lekin ro'yxat allaqachon [2, 3]!\n✅ Funksiyada savat += [x] chaqiruvchining ro'yxatini ham o'zgartiradi, savat = savat + [x] — yo'q\n✅ int, str, tuple o'zgarmas → ularda += doim yangi obyekt\n📌 Saqlab qo'ying — bu savol intervyuda Python'ni chuqur bilishni tekshiradi.\n💬 Savol: s = \"ab\"; t = s; s += \"c\"; print(t) — nima chiqadi? Izohga yozing!\n👉 Har kuni Dasturlash, SQL va Flutter bo'yicha darslar — obuna bo'ling!\n\n#python #pythonintervyu #pythonuz #dasturlash #dasturchi #backend #programming #coding #intervyu #uzbekistan",
+ "scenes": [
+  {
+   "type": "hook",
+   "dur": 3.2,
+   "title": "Python intervyu",
+   "lines": [
+    "t = (1, [2])",
+    "t[1] += [3] → ?"
+   ],
+   "sub": "Xato beradimi yoki o'zgaradimi?",
+   "footer": "Javobni 3 soniyada toping"
+  },
+  {
+   "type": "code",
+   "dur": 6.0,
+   "title": "Natija nima?",
+   "desc": [
+    "Tuple o'zgarmaydi, ichida esa ro'yxat bor"
+   ],
+   "code": [
+    "t = (1, [2])",
+    "try:",
+    "    t[1] += [3]",
+    "except TypeError:",
+    "    print(\"TypeError!\")",
+    "print(t)"
+   ],
+   "out_title": "Natija:",
+   "out": [
+    "~TypeError!",
+    "~(1, [2, 3])"
+   ]
+  },
+  {
+   "type": "code",
+   "dur": 6.5,
+   "title": "Javob: ikkalasi ham!",
+   "desc": [
+    "Python t[1] += [3] ni 3 qadamda bajaradi"
+   ],
+   "code": [
+    "tmp = t[1]              # 1) [2]",
+    "tmp = tmp.__iadd__([3]) # 2) joyida",
+    "t[1] = tmp              # 3) yozish"
+   ],
+   "out_title": "Natija:",
+   "out": [
+    "~2-qadam: ro'yxat [2, 3] bo'ldi",
+    "!3-qadam: tuple'ga yozib bo'lmaydi"
+   ]
+  },
+  {
+   "type": "text",
+   "dur": 6.0,
+   "title": "Nega?",
+   "lines": [
+    "Ro'yxatda += bu __iadd__: eski obyektni JOYIDA o'zgartiradi.",
+    "a = a + [x] esa doim YANGI ro'yxat yaratadi.",
+    "Tuple o'zgarmaydi, lekin ichidagi ro'yxat — o'zgaradi."
+   ]
+  },
+  {
+   "type": "code",
+   "dur": 6.3,
+   "title": "Amaliy: funksiyada",
+   "desc": [
+    "+= chaqiruvchining ro'yxatini ham o'zgartiradi"
+   ],
+   "code": [
+    "def qosh(savat, x):",
+    "    savat += [x]        # joyida",
+    "",
+    "def qosh2(savat, x):",
+    "    savat = savat + [x] # yangi",
+    "",
+    "s = [\"non\"]",
+    "qosh(s, \"sut\")",
+    "qosh2(s, \"tuz\")",
+    "print(s)"
+   ],
+   "out_title": "Natija:",
+   "out": [
+    "~['non', 'sut']"
+   ]
+  },
+  {
+   "type": "compare",
+   "dur": 5.5,
+   "title": "Ko'p uchraydigan xato",
+   "bad_label": "tuple ichida +=",
+   "bad": [
+    "t = (1, [2])",
+    "t[1] += [3]",
+    "# TypeError, lekin",
+    "# t baribir o'zgardi!"
+   ],
+   "good_label": "to'g'ri",
+   "good": [
+    "t = (1, [2])",
+    "t[1].extend([3])",
+    "# xatosiz:",
+    "# (1, [2, 3])"
+   ],
+   "note": "Ichki ro'yxatni metod bilan o'zgartiring"
+  },
+  {
+   "type": "bullets",
+   "dur": 4.2,
+   "title": "Esda tuting",
+   "items": [
+    "list += — joyida, + — yangi obyekt",
+    "int, str, tuple'da += doim yangi obyekt",
+    "Tuple ichidagi ro'yxatga .extend()"
+   ]
+  },
+  {
+   "type": "cta",
+   "dur": 2.8,
+   "title": "Saqlab qo'ying",
+   "lines": [
+    "Seriya: Python o'rta daraja #15",
+    "+= vs +"
+   ],
+   "box_title": "Obuna bo'ling",
+   "box_text": "Dasturlash  ·  SQL  ·  Flutter",
+   "footer": [
+    "Izohda: s = \"ab\"; t = s; s += \"c\"",
+    "print(t) — nima chiqadi?"
+   ]
+  }
+ ]
+}
