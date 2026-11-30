@@ -1,0 +1,152 @@
+{
+ "topic": "sql-lag-first-row-null-partition",
+ "lang": "sql",
+ "accent": "#38bdf8",
+ "caption": "LAG() bilan oylik o'sish — 1-oyda nima chiqadi: 0, 100 yoki NULL? 🤔 SQL intervyu savoli\nSeriya: SQL o'rta daraja #3 — LAG / LEAD (oldingi va keyingi qator)\n✅ LAG(summa) OVER (ORDER BY oy) — oldingi qatordagi qiymatni olib keladi\n✅ 1-qatorda oldingi qator yo'q → LAG = NULL → 100 - NULL = NULL (javob: C)\n✅ LAG(summa, 1, 0) default beradi, lekin 1-oy \"o'sish\"i 100 bo'lib qoladi — bu yolg'on\n⚠️ Bir nechta do'kon bo'lsa PARTITION BY dokon yozing — aks holda B ning 1-oyiga A ning oxirgi oyi kirib qoladi (300 - 180 = 120)\n💡 LEAD — keyingi qator, LAG — oldingi qator.\n📌 Saqlab qo'ying — oylik hisobot va dashboard'larda har kuni kerak bo'ladi.\n💬 Savol: o'sish foizini hisoblaganda nega NULLIF(LAG(summa), 0) yoziladi? Izohga yozing!\n👉 Har kuni Dasturlash, SQL va Flutter bo'yicha darslar — obuna bo'ling!\n\n#sql #sqlintervyu #windowfunctions #postgresql #mysql #database #dataanalyst #dasturlash #dasturchi #programming #it #uzbekistan",
+ "scenes": [
+  {
+   "type": "hook",
+   "dur": 3.5,
+   "title": "SQL intervyu",
+   "lines": [
+    "LAG(): 1-oyda",
+    "o'sish nechchi?"
+   ],
+   "sub": "summa - LAG(summa) OVER (...)",
+   "footer": "Window funksiya tuzog'i"
+  },
+  {
+   "type": "code",
+   "dur": 8,
+   "title": "Oylik o'sish",
+   "desc": [
+    "Har oy savdo oldingi oydan qancha o'sdi?"
+   ],
+   "code": [
+    "-- savdo: oy, summa",
+    "-- 01  100",
+    "-- 02  150",
+    "-- 03  120",
+    "-- 04  180",
+    "SELECT oy, summa,",
+    "  summa - LAG(summa)",
+    "    OVER (ORDER BY oy) AS osish",
+    "FROM savdo;"
+   ],
+   "out_title": "01-oyda o'sish nechchi?",
+   "out": [
+    "~A) 0      B) 100      C) NULL"
+   ]
+  },
+  {
+   "type": "table",
+   "dur": 6,
+   "title": "Javob: C — NULL",
+   "tables": [
+    {
+     "name": "Natija",
+     "cols": [
+      "oy",
+      "summa",
+      "LAG",
+      "osish"
+     ],
+     "rows": [
+      [
+       "01",
+       "100",
+       "NULL",
+       "NULL"
+      ],
+      [
+       "02",
+       "150",
+       "100",
+       "50"
+      ],
+      [
+       "03",
+       "120",
+       "150",
+       "-30"
+      ],
+      [
+       "04",
+       "180",
+       "120",
+       "60"
+      ]
+     ]
+    }
+   ],
+   "note": [
+    "LAG = oldingi qatordagi summa"
+   ]
+  },
+  {
+   "type": "code",
+   "dur": 7,
+   "title": "Nega NULL?",
+   "desc": [
+    "LAG(ifoda, qadam = 1, default = NULL)"
+   ],
+   "code": [
+    "-- 01-oydan oldin qator YO'Q",
+    "LAG(summa)        -- NULL",
+    "100 - NULL        -- NULL",
+    "",
+    "-- default berish mumkin:",
+    "LAG(summa, 1, 0)  -- 0",
+    "100 - 0           -- 100 ?!"
+   ],
+   "out_title": "Lekin 100 — o'sish emas!",
+   "out": [
+    "~1-oy uchun taqqoslash yo'q: NULL to'g'ri",
+    "~0 berish hisobotni yolg'on qiladi"
+   ]
+  },
+  {
+   "type": "compare",
+   "dur": 7.5,
+   "title": "Ko'p do'kon: xato",
+   "bad_label": "PARTITION'siz: B 01-oy = 120",
+   "bad": [
+    "LAG(summa) OVER (",
+    "  ORDER BY dokon, oy)"
+   ],
+   "good_label": "PARTITION BY: B 01-oy = NULL",
+   "good": [
+    "LAG(summa) OVER (",
+    "  PARTITION BY dokon",
+    "  ORDER BY oy)"
+   ],
+   "note": "B ga A ning 04-oyi kirdi: 300 - 180"
+  },
+  {
+   "type": "bullets",
+   "dur": 5,
+   "title": "Esda tuting",
+   "items": [
+    "LAG — oldingi, LEAD — keyingi",
+    "1-qatorda LAG = NULL",
+    "Guruhlarda: PARTITION BY",
+    "Foiz: / NULLIF(LAG(...), 0)"
+   ]
+  },
+  {
+   "type": "cta",
+   "dur": 3,
+   "title": "Saqlab qo'ying",
+   "lines": [
+    "Seriya: SQL o'rta daraja #3",
+    "LAG + PARTITION BY"
+   ],
+   "box_title": "Obuna bo'ling",
+   "box_text": "Dasturlash  ·  SQL  ·  Flutter",
+   "footer": [
+    "Izohga yozing: foizda nega",
+    "NULLIF kerak?"
+   ]
+  }
+ ]
+}

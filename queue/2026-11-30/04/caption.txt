@@ -1,0 +1,12 @@
+LAG() bilan oylik o'sish — 1-oyda nima chiqadi: 0, 100 yoki NULL? 🤔 SQL intervyu savoli
+Seriya: SQL o'rta daraja #3 — LAG / LEAD (oldingi va keyingi qator)
+✅ LAG(summa) OVER (ORDER BY oy) — oldingi qatordagi qiymatni olib keladi
+✅ 1-qatorda oldingi qator yo'q → LAG = NULL → 100 - NULL = NULL (javob: C)
+✅ LAG(summa, 1, 0) default beradi, lekin 1-oy "o'sish"i 100 bo'lib qoladi — bu yolg'on
+⚠️ Bir nechta do'kon bo'lsa PARTITION BY dokon yozing — aks holda B ning 1-oyiga A ning oxirgi oyi kirib qoladi (300 - 180 = 120)
+💡 LEAD — keyingi qator, LAG — oldingi qator.
+📌 Saqlab qo'ying — oylik hisobot va dashboard'larda har kuni kerak bo'ladi.
+💬 Savol: o'sish foizini hisoblaganda nega NULLIF(LAG(summa), 0) yoziladi? Izohga yozing!
+👉 Har kuni Dasturlash, SQL va Flutter bo'yicha darslar — obuna bo'ling!
+
+#sql #sqlintervyu #windowfunctions #postgresql #mysql #database #dataanalyst #dasturlash #dasturchi #programming #it #uzbekistan
