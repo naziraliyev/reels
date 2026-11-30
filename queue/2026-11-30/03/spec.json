@@ -1,0 +1,147 @@
+{
+ "topic": "python-hash-eq-dict-key",
+ "lang": "python",
+ "accent": "#4ade80",
+ "caption": "Nuqta(1, 2) in d — True mi yoki False? 🔑 Javob: False!\nSeriya: Python o'rta daraja #16 — __hash__ va __eq__\n✅ dict — hash jadval: hash(kalit) → katak, keyin == bilan tekshiradi → O(1)\n✅ Oddiy class: hash id bo'yicha → bir xil qiymatli 2 obyekt dict uchun har xil kalit\n✅ Faqat __eq__ yozsangiz → __hash__ = None → TypeError: unhashable type\n✅ To'g'ri: __eq__ + __hash__ → hash((self.x, self.y)) yoki @dataclass(frozen=True)\n⚠️ Kalitni dict'ga qo'ygandan keyin o'zgartirmang — hash o'zgaradi, kalit \"yo'qoladi\"\n📌 Saqlab qo'ying — \"dict qanday ishlaydi?\" intervyuda eng ko'p so'raladigan savollardan.\n💬 Savol: nega list dict kaliti bo'la olmaydi, tuple esa bo'ladi? Izohga yozing!\n👉 Har kuni Dasturlash, SQL va Flutter bo'yicha darslar — obuna bo'ling!\n\n#python #pythonintervyu #dict #hash #oop #dasturlash #dasturchi #backend #programming #pythonuz #uzbekistan",
+ "scenes": [
+  {
+   "type": "hook",
+   "dur": 3.2,
+   "title": "Python o'rta daraja",
+   "lines": [
+    "Nuqta(1, 2) in d",
+    "True mi yoki",
+    "False?"
+   ],
+   "sub": "dict kaliti: __hash__ va __eq__",
+   "footer": "Real ish va intervyu · 40 soniyada"
+  },
+  {
+   "type": "text",
+   "dur": 4.6,
+   "title": "Tushuncha: dict = hash jadval",
+   "lines": [
+    "1) hash(kalit) → son → jadvaldagi katak raqami.",
+    "2) Katakda kalit bo'lsa, == bilan tekshiradi.",
+    "Shuning uchun qidirish O(1): ro'yxatni aylanib chiqmaydi."
+   ]
+  },
+  {
+   "type": "code",
+   "dur": 6.4,
+   "title": "Oddiy class kalit bo'lsa",
+   "desc": [
+    "Standart hash — id bo'yicha (har obyekt",
+    "o'ziga xos), == ham id'ni solishtiradi"
+   ],
+   "code": [
+    "class Nuqta:",
+    "    def __init__(self, x, y):",
+    "        self.x, self.y = x, y",
+    "",
+    "d = {Nuqta(1, 2): \"A\"}",
+    "print(Nuqta(1, 2) in d)"
+   ],
+   "out_title": "Natija:",
+   "out": [
+    "!False",
+    "~Qiymat bir xil, lekin obyekt boshqa"
+   ]
+  },
+  {
+   "type": "code",
+   "dur": 6.6,
+   "title": "Nega faqat __eq__ yetmaydi?",
+   "desc": [
+    "__eq__ yozsangiz Python __hash__ = None",
+    "qiladi: \"teng obyekt — teng hash\" buzilmasin"
+   ],
+   "code": [
+    "class Nuqta:",
+    "    def __init__(self, x, y):",
+    "        self.x, self.y = x, y",
+    "    def __eq__(self, o):",
+    "        return (self.x, self.y) == \\",
+    "               (o.x, o.y)",
+    "",
+    "d = {Nuqta(1, 2): \"A\"}"
+   ],
+   "out_title": "Natija:",
+   "out": [
+    "!TypeError: unhashable type: 'Nuqta'"
+   ]
+  },
+  {
+   "type": "code",
+   "dur": 6.4,
+   "title": "To'g'ri: __eq__ + __hash__",
+   "desc": [
+    "Hash'ni == dagi maydonlardan hisoblang"
+   ],
+   "code": [
+    "    def __hash__(self):",
+    "        return hash((self.x, self.y))",
+    "",
+    "d = {Nuqta(1, 2): \"A\"}",
+    "print(Nuqta(1, 2) in d, d[Nuqta(1, 2)])",
+    "",
+    "# yoki qisqasi:",
+    "from dataclasses import dataclass",
+    "@dataclass(frozen=True)",
+    "class Nuqta:",
+    "    x: int",
+    "    y: int"
+   ],
+   "out_title": "Natija:",
+   "out": [
+    "~True A"
+   ]
+  },
+  {
+   "type": "compare",
+   "dur": 5.8,
+   "title": "Ko'p uchraydigan xato",
+   "bad_label": "Kalitni keyin o'zgartirish",
+   "bad": [
+    "p = Nuqta(1, 2)",
+    "d = {p: \"A\"}",
+    "p.x = 5",
+    "p in d            # False",
+    "Nuqta(1, 2) in d  # False"
+   ],
+   "good_label": "O'zgarmas kalit",
+   "good": [
+    "@dataclass(frozen=True)",
+    "class Nuqta: x: int; y: int",
+    "",
+    "p.x = 5  # FrozenInstanceError"
+   ],
+   "note": "Hash o'zgardi → kalit eski katakda \"yo'qoldi\""
+  },
+  {
+   "type": "bullets",
+   "dur": 4.4,
+   "title": "Esda tuting",
+   "items": [
+    "a == b bo'lsa, hash(a) == hash(b) bo'lishi shart",
+    "__eq__ yozsangiz — __hash__ ni ham yozing",
+    "Hash'ga faqat o'zgarmas maydonlar kirsin"
+   ]
+  },
+  {
+   "type": "cta",
+   "dur": 2.6,
+   "title": "Saqlab qo'ying",
+   "lines": [
+    "Seriya: Python o'rta daraja #16",
+    "dict kaliti: __hash__ va __eq__"
+   ],
+   "box_title": "Obuna bo'ling",
+   "box_text": "Dasturlash  ·  SQL  ·  Flutter",
+   "footer": [
+    "Izohda: nega list kalit",
+    "bo'la olmaydi, tuple esa bo'ladi?"
+   ]
+  }
+ ]
+}

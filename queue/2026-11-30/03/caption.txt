@@ -1,0 +1,12 @@
+Nuqta(1, 2) in d — True mi yoki False? 🔑 Javob: False!
+Seriya: Python o'rta daraja #16 — __hash__ va __eq__
+✅ dict — hash jadval: hash(kalit) → katak, keyin == bilan tekshiradi → O(1)
+✅ Oddiy class: hash id bo'yicha → bir xil qiymatli 2 obyekt dict uchun har xil kalit
+✅ Faqat __eq__ yozsangiz → __hash__ = None → TypeError: unhashable type
+✅ To'g'ri: __eq__ + __hash__ → hash((self.x, self.y)) yoki @dataclass(frozen=True)
+⚠️ Kalitni dict'ga qo'ygandan keyin o'zgartirmang — hash o'zgaradi, kalit "yo'qoladi"
+📌 Saqlab qo'ying — "dict qanday ishlaydi?" intervyuda eng ko'p so'raladigan savollardan.
+💬 Savol: nega list dict kaliti bo'la olmaydi, tuple esa bo'ladi? Izohga yozing!
+👉 Har kuni Dasturlash, SQL va Flutter bo'yicha darslar — obuna bo'ling!
+
+#python #pythonintervyu #dict #hash #oop #dasturlash #dasturchi #backend #programming #pythonuz #uzbekistan
