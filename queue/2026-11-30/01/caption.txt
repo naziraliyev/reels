@@ -1,0 +1,12 @@
+4 ta thread — kod 4 baravar tezlashadimi? 🧵 Javob: yo'q!
+Seriya: Python o'rta daraja #14 — GIL
+✅ GIL — CPython qulfi: bir vaqtda faqat BITTA thread Python kodini bajaradi
+✅ CPU ish (hisob-kitob) + 4 thread → 1.1 s → 1.2 s, tezlashmaydi
+✅ I/O ish (tarmoq, fayl, sleep) — thread kutayotganda GIL'ni bo'shatadi → 4 × 1 s = 1.0 s
+✅ CPU ish uchun ProcessPoolExecutor — har jarayonning o'z GIL'i bor → yadrolar soniga qarab tezlashadi
+⚠️ Process pool'ni if __name__ == "__main__": ichida ishga tushiring (Windows/macOS'da RuntimeError)
+📌 Saqlab qo'ying — intervyuda "threading vs multiprocessing" savoli juda ko'p so'raladi.
+💬 Savol: 100 ta API so'rovi uchun nimani tanlaysiz — thread yoki process? Izohga yozing!
+👉 Har kuni Dasturlash, SQL va Flutter bo'yicha darslar — obuna bo'ling!
+
+#python #pythonintervyu #gil #threading #multiprocessing #dasturlash #dasturchi #backend #programming #pythonuz #uzbekistan

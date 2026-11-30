@@ -1,0 +1,146 @@
+{
+ "topic": "python-gil-threading-vs-multiprocessing",
+ "lang": "python",
+ "accent": "#a78bfa",
+ "caption": "4 ta thread — kod 4 baravar tezlashadimi? 🧵 Javob: yo'q!\nSeriya: Python o'rta daraja #14 — GIL\n✅ GIL — CPython qulfi: bir vaqtda faqat BITTA thread Python kodini bajaradi\n✅ CPU ish (hisob-kitob) + 4 thread → 1.1 s → 1.2 s, tezlashmaydi\n✅ I/O ish (tarmoq, fayl, sleep) — thread kutayotganda GIL'ni bo'shatadi → 4 × 1 s = 1.0 s\n✅ CPU ish uchun ProcessPoolExecutor — har jarayonning o'z GIL'i bor → yadrolar soniga qarab tezlashadi\n⚠️ Process pool'ni if __name__ == \"__main__\": ichida ishga tushiring (Windows/macOS'da RuntimeError)\n📌 Saqlab qo'ying — intervyuda \"threading vs multiprocessing\" savoli juda ko'p so'raladi.\n💬 Savol: 100 ta API so'rovi uchun nimani tanlaysiz — thread yoki process? Izohga yozing!\n👉 Har kuni Dasturlash, SQL va Flutter bo'yicha darslar — obuna bo'ling!\n\n#python #pythonintervyu #gil #threading #multiprocessing #dasturlash #dasturchi #backend #programming #pythonuz #uzbekistan",
+ "scenes": [
+  {
+   "type": "hook",
+   "dur": 3.2,
+   "title": "Python intervyu",
+   "lines": [
+    "4 ta thread —",
+    "kod 4 baravar",
+    "tezlashadimi?"
+   ],
+   "sub": "GIL: threading vs multiprocessing",
+   "footer": "Real ish va intervyu · 40 soniyada"
+  },
+  {
+   "type": "text",
+   "dur": 4.4,
+   "title": "Tushuncha: GIL",
+   "lines": [
+    "GIL — CPython ichidagi qulf: bir vaqtda faqat BITTA thread Python kodini bajaradi.",
+    "Thread'lar ko'p bo'lsa ham, ular navbat bilan ishlaydi."
+   ]
+  },
+  {
+   "type": "code",
+   "dur": 6.8,
+   "title": "4 ta thread: CPU ish",
+   "desc": [
+    "Har biri 10 mln marta qo'shadi"
+   ],
+   "code": [
+    "from threading import Thread",
+    "",
+    "def hisob(n=10**7):",
+    "    s = 0",
+    "    for i in range(n):",
+    "        s += i",
+    "",
+    "ts = [Thread(target=hisob) for _ in range(4)]",
+    "for t in ts: t.start()",
+    "for t in ts: t.join()"
+   ],
+   "out_title": "Vaqt (o'lchangan):",
+   "out": [
+    "~ketma-ket 4 marta:  1.1 s",
+    "~4 ta thread:        1.2 s",
+    "!Tezlashmadi — GIL navbat qildi"
+   ]
+  },
+  {
+   "type": "code",
+   "dur": 6.4,
+   "title": "Nega? I/O'da thread'lar yutadi",
+   "desc": [
+    "Thread kutganda (tarmoq, fayl, sleep)",
+    "GIL'ni bo'shatadi → boshqasi ishlaydi"
+   ],
+   "code": [
+    "import time",
+    "from concurrent.futures import \\",
+    "    ThreadPoolExecutor",
+    "",
+    "def yukla(url):",
+    "    time.sleep(1)  # tarmoq kutish",
+    "    return url",
+    "",
+    "with ThreadPoolExecutor(4) as ex:",
+    "    print(list(ex.map(yukla, \"abcd\")))"
+   ],
+   "out_title": "Natija:",
+   "out": [
+    "~['a', 'b', 'c', 'd']",
+    "~1.0 s  (4 s emas!)"
+   ]
+  },
+  {
+   "type": "code",
+   "dur": 5.8,
+   "title": "Amaliy: CPU ish → process",
+   "desc": [
+    "Har jarayonning o'z GIL'i bor"
+   ],
+   "code": [
+    "from concurrent.futures import \\",
+    "    ProcessPoolExecutor",
+    "",
+    "if __name__ == \"__main__\":",
+    "    with ProcessPoolExecutor(4) as ex:",
+    "        r = list(ex.map(hisob, [10**7] * 4))"
+   ],
+   "out_title": "Vaqt:",
+   "out": [
+    "~2 yadroda: 0.6 s  (1.1 s edi)",
+    "~yadro qancha ko'p — shuncha tez"
+   ]
+  },
+  {
+   "type": "compare",
+   "dur": 5.6,
+   "title": "Ko'p uchraydigan xato",
+   "bad_label": "Process pool modul darajasida",
+   "bad": [
+    "ex = ProcessPoolExecutor(4)",
+    "r = list(ex.map(hisob, data))",
+    "# Windows/macOS (spawn):",
+    "# RuntimeError"
+   ],
+   "good_label": "__main__ himoyasi bilan",
+   "good": [
+    "if __name__ == \"__main__\":",
+    "    with ProcessPoolExecutor() as ex:",
+    "        r = list(ex.map(hisob, data))"
+   ],
+   "note": "Nega? Yangi jarayon faylni qayta import qiladi"
+  },
+  {
+   "type": "bullets",
+   "dur": 4.4,
+   "title": "Esda tuting",
+   "items": [
+    "GIL: bir vaqtda 1 thread Python kodini bajaradi",
+    "I/O ish (tarmoq, fayl) → threading / asyncio",
+    "CPU ish (hisob) → multiprocessing"
+   ]
+  },
+  {
+   "type": "cta",
+   "dur": 2.8,
+   "title": "Saqlab qo'ying",
+   "lines": [
+    "Seriya: Python o'rta daraja #14",
+    "GIL: thread vs process"
+   ],
+   "box_title": "Obuna bo'ling",
+   "box_text": "Dasturlash  ·  SQL  ·  Flutter",
+   "footer": [
+    "Izohda: 100 ta API so'rovi —",
+    "thread yoki process?"
+   ]
+  }
+ ]
+}
