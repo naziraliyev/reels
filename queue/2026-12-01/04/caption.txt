@@ -1,0 +1,11 @@
+Indeks bor, lekin so'rov baribir sekin — nega? 🐢 SQL intervyu savoli
+Seriya: SQL o'rta daraja #4 — indeks qachon ISHLAMAYDI
+✅ B-tree indeks ustunning O'ZI bo'yicha tartiblangan: sana >= '2026-11-01' AND sana < '2026-12-01' → Index Scan (javob: B)
+❌ date_trunc('month', sana) = ... → funksiya natijasi indeksda yo'q → har bir qator hisoblanadi → Seq Scan
+⚠️ Xuddi shunday: LOWER(email) = ..., narx * 1.12 > 100, ustun + 1 = 10
+💡 Qoida: ustunni yalang'och qoldiring, hisobni qiymat tomoniga o'tkazing. Iloji bo'lmasa — ifoda indeksi: CREATE INDEX ON users (LOWER(email));
+📌 Saqlab qo'ying — sekin so'rovlarning eng ko'p uchraydigan sababi.
+💬 Savol: WHERE id + 1 = 10 ni indeks ishlaydigan qilib qanday yozasiz? Izohga yozing!
+👉 Har kuni Dasturlash, SQL va Flutter bo'yicha darslar — obuna bo'ling!
+
+#sql #sqlintervyu #postgresql #mysql #database #indeks #explain #backend #dasturlash #dasturchi #it #uzbekistan

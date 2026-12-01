@@ -1,0 +1,136 @@
+{
+ "topic": "sql-index-function-on-column-sargable",
+ "lang": "sql",
+ "accent": "#fb923c",
+ "caption": "Indeks bor, lekin so'rov baribir sekin — nega? 🐢 SQL intervyu savoli\nSeriya: SQL o'rta daraja #4 — indeks qachon ISHLAMAYDI\n✅ B-tree indeks ustunning O'ZI bo'yicha tartiblangan: sana >= '2026-11-01' AND sana < '2026-12-01' → Index Scan (javob: B)\n❌ date_trunc('month', sana) = ... → funksiya natijasi indeksda yo'q → har bir qator hisoblanadi → Seq Scan\n⚠️ Xuddi shunday: LOWER(email) = ..., narx * 1.12 > 100, ustun + 1 = 10\n💡 Qoida: ustunni yalang'och qoldiring, hisobni qiymat tomoniga o'tkazing. Iloji bo'lmasa — ifoda indeksi: CREATE INDEX ON users (LOWER(email));\n📌 Saqlab qo'ying — sekin so'rovlarning eng ko'p uchraydigan sababi.\n💬 Savol: WHERE id + 1 = 10 ni indeks ishlaydigan qilib qanday yozasiz? Izohga yozing!\n👉 Har kuni Dasturlash, SQL va Flutter bo'yicha darslar — obuna bo'ling!\n\n#sql #sqlintervyu #postgresql #mysql #database #indeks #explain #backend #dasturlash #dasturchi #it #uzbekistan",
+ "scenes": [
+  {
+   "type": "hook",
+   "dur": 3.5,
+   "title": "SQL intervyu",
+   "lines": [
+    "Indeks bor —",
+    "nega sekin?"
+   ],
+   "sub": "Qaysi so'rov indeksni ishlatadi?",
+   "footer": "Middle darajadagi tuzoq"
+  },
+  {
+   "type": "code",
+   "dur": 7.5,
+   "title": "1 mln buyurtma",
+   "desc": [
+    "sana ustunida indeks bor. Noyabr kerak:"
+   ],
+   "code": [
+    "CREATE INDEX idx_sana",
+    "  ON buyurtmalar (sana);",
+    "",
+    "-- A",
+    "WHERE date_trunc('month', sana)",
+    "      = '2026-11-01'",
+    "",
+    "-- B",
+    "WHERE sana >= '2026-11-01'",
+    "  AND sana <  '2026-12-01'"
+   ],
+   "out_title": "Qaysi biri indeksdan foydalanadi?",
+   "out": [
+    "~A)  faqat A    B)  faqat B    C)  ikkalasi"
+   ]
+  },
+  {
+   "type": "code",
+   "dur": 7,
+   "title": "Javob: B",
+   "desc": [
+    "EXPLAIN ko'rsatadi (PostgreSQL):"
+   ],
+   "code": [
+    "-- A: funksiya ustunda",
+    "Seq Scan on buyurtmalar",
+    "  Filter: date_trunc(...) = ...",
+    "  -- 1 000 000 qatorning hammasi",
+    "",
+    "-- B: ustun yalang'och",
+    "Index Scan using idx_sana",
+    "  Index Cond: sana >= ... AND",
+    "              sana <  ..."
+   ],
+   "out_title": "Natija bir xil, yo'l har xil",
+   "out": [
+    "~A — butun jadval o'qiladi",
+    "~B — faqat noyabr qatorlari"
+   ]
+  },
+  {
+   "type": "code",
+   "dur": 7.5,
+   "title": "Nega?",
+   "desc": [
+    "B-tree indeks — sana QIYMATLARI",
+    "bo'yicha tartiblangan ro'yxat"
+   ],
+   "code": [
+    "-- idx_sana ichida:",
+    "2026-10-30",
+    "2026-10-31",
+    "2026-11-01  <- boshlanish",
+    "...",
+    "2026-11-30",
+    "2026-12-01  <- tugash",
+    "",
+    "-- date_trunc(sana) indeksda YO'Q:",
+    "-- uni har qator uchun hisoblash kerak"
+   ],
+   "out_title": "Funksiya = indeks ko'r",
+   "out": [
+    "~Baza ustunni emas, natijani solishtiradi"
+   ]
+  },
+  {
+   "type": "compare",
+   "dur": 7,
+   "title": "Ko'p uchraydigan xato",
+   "bad_label": "Indeks ishlamaydi",
+   "bad": [
+    "WHERE LOWER(email)",
+    "      = 'ali@mail.uz'",
+    "WHERE narx * 1.12 > 100"
+   ],
+   "good_label": "Indeks ishlaydi",
+   "good": [
+    "CREATE INDEX ON users",
+    "  (LOWER(email));",
+    "WHERE narx > 100 / 1.12"
+   ],
+   "note": "Hisobni qiymat tomoniga o'tkazing"
+  },
+  {
+   "type": "bullets",
+   "dur": 4.5,
+   "title": "Esda tuting",
+   "items": [
+    "Ustunga funksiya → indeks ishlamaydi",
+    "Ustunni yalang'och qoldiring: oraliq yozing",
+    "Kerak bo'lsa — ifoda indeksi",
+    "Tekshirish: EXPLAIN"
+   ]
+  },
+  {
+   "type": "cta",
+   "dur": 3,
+   "title": "Saqlab qo'ying",
+   "lines": [
+    "Seriya: SQL o'rta daraja #4",
+    "Indeks qachon ishlamaydi"
+   ],
+   "box_title": "Obuna bo'ling",
+   "box_text": "Dasturlash  ·  SQL  ·  Flutter",
+   "footer": [
+    "Izohga yozing: WHERE id + 1 = 10",
+    "ni qanday to'g'rilaysiz?"
+   ]
+  }
+ ]
+}
