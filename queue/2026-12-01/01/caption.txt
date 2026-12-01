@@ -1,0 +1,12 @@
+1 million obyekt: 128 MB → 88 MB — bitta qator bilan! 🧠
+Seriya: Python o'rta daraja #17 — __slots__
+✅ Odatda har obyekt atributlarini o'z __dict__ (lug'at) ida saqlaydi
+✅ __slots__ = ("x", "y") → __dict__ yo'q, qiymatlar obyekt ichidagi qat'iy kataklarda
+✅ Natija: xotira kam (Python 3.13 da ~30%), lekin yangi atribut qo'shib bo'lmaydi → AttributeError
+✅ Python 3.10+: @dataclass(slots=True)
+⚠️ Voris klass ham __slots__ yozmasa — __dict__ qaytib keladi
+📌 Saqlab qo'ying — "__slots__ nima uchun kerak?" intervyuda ko'p so'raladi.
+💬 Savol: __slots__ li klassga weakref kerak bo'lsa nima qilasiz? Izohga yozing!
+👉 Har kuni Dasturlash, SQL va Flutter bo'yicha darslar — obuna bo'ling!
+
+#python #pythonintervyu #slots #xotira #oop #dataclass #dasturlash #dasturchi #backend #pythonuz #uzbekistan

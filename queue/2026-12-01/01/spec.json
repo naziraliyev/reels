@@ -1,0 +1,150 @@
+{
+ "topic": "python-slots-memory-dict",
+ "lang": "python",
+ "accent": "#a78bfa",
+ "caption": "1 million obyekt: 128 MB → 88 MB — bitta qator bilan! 🧠\nSeriya: Python o'rta daraja #17 — __slots__\n✅ Odatda har obyekt atributlarini o'z __dict__ (lug'at) ida saqlaydi\n✅ __slots__ = (\"x\", \"y\") → __dict__ yo'q, qiymatlar obyekt ichidagi qat'iy kataklarda\n✅ Natija: xotira kam (Python 3.13 da ~30%), lekin yangi atribut qo'shib bo'lmaydi → AttributeError\n✅ Python 3.10+: @dataclass(slots=True)\n⚠️ Voris klass ham __slots__ yozmasa — __dict__ qaytib keladi\n📌 Saqlab qo'ying — \"__slots__ nima uchun kerak?\" intervyuda ko'p so'raladi.\n💬 Savol: __slots__ li klassga weakref kerak bo'lsa nima qilasiz? Izohga yozing!\n👉 Har kuni Dasturlash, SQL va Flutter bo'yicha darslar — obuna bo'ling!\n\n#python #pythonintervyu #slots #xotira #oop #dataclass #dasturlash #dasturchi #backend #pythonuz #uzbekistan",
+ "scenes": [
+  {
+   "type": "hook",
+   "dur": 3.2,
+   "title": "Python o'rta daraja",
+   "lines": [
+    "1 mln obyekt:",
+    "128 MB → 88 MB",
+    "1 qator bilan?"
+   ],
+   "sub": "__slots__ qanday ishlaydi",
+   "footer": "Real ish va intervyu · 40 soniyada"
+  },
+  {
+   "type": "text",
+   "dur": 4.8,
+   "title": "Tushuncha: __dict__ vs __slots__",
+   "lines": [
+    "Odatda har obyekt atributlarini o'z __dict__ ida (lug'atda) saqlaydi.",
+    "__slots__ — atributlar ro'yxatini oldindan e'lon qilish:",
+    "__dict__ yaratilmaydi → xotira tejaladi."
+   ]
+  },
+  {
+   "type": "code",
+   "dur": 6.6,
+   "title": "1 million obyektni o'lchaymiz",
+   "desc": [
+    "Faqat bitta qator qo'shildi: __slots__"
+   ],
+   "code": [
+    "import tracemalloc",
+    "",
+    "class Nuqta:",
+    "    __slots__ = (\"x\", \"y\")",
+    "    def __init__(self, x, y):",
+    "        self.x = x",
+    "        self.y = y",
+    "",
+    "tracemalloc.start()",
+    "l = [Nuqta(i, i) for i in range(10**6)]",
+    "print(tracemalloc.get_traced_memory()[0])"
+   ],
+   "out_title": "Natija (Python 3.13):",
+   "out": [
+    "~__slots__'siz:  ~128 MB",
+    "~__slots__ bilan: ~88 MB  (-30%)"
+   ]
+  },
+  {
+   "type": "code",
+   "dur": 6.4,
+   "title": "Nega? Ichki mexanizm",
+   "desc": [
+    "Har slot — klassdagi deskriptor: qiymat",
+    "obyekt ichidagi qat'iy katakda turadi"
+   ],
+   "code": [
+    "p = Nuqta(1, 2)",
+    "print(hasattr(p, \"__dict__\"))",
+    "print(type(Nuqta.x))",
+    "p.z = 3"
+   ],
+   "out_title": "Natija:",
+   "out": [
+    "~False",
+    "~<class 'member_descriptor'>",
+    "!AttributeError: 'Nuqta' object has no",
+    "!attribute 'z' and no __dict__ ..."
+   ]
+  },
+  {
+   "type": "code",
+   "dur": 5.8,
+   "title": "Amaliy: millionlab yozuvlar",
+   "desc": [
+    "Python 3.10+: dataclass __slots__ ni",
+    "o'zi yozadi (log, tranzaksiya qatorlari)"
+   ],
+   "code": [
+    "from dataclasses import dataclass",
+    "",
+    "@dataclass(slots=True, frozen=True)",
+    "class Tranzaksiya:",
+    "    id: int",
+    "    summa: float",
+    "    valyuta: str",
+    "",
+    "print(Tranzaksiya.__slots__)"
+   ],
+   "out_title": "Natija:",
+   "out": [
+    "~('id', 'summa', 'valyuta')"
+   ]
+  },
+  {
+   "type": "compare",
+   "dur": 5.8,
+   "title": "Ko'p uchraydigan xato",
+   "bad_label": "Vorisda __slots__ yo'q",
+   "bad": [
+    "class A:",
+    "    __slots__ = (\"x\",)",
+    "class B(A):",
+    "    pass",
+    "b = B(); b.z = 5  # ishlaydi!",
+    "b.__dict__       # {'z': 5}"
+   ],
+   "good_label": "Har klassda __slots__",
+   "good": [
+    "class B(A):",
+    "    __slots__ = (\"y\",)",
+    "",
+    "b = B(); b.z = 5",
+    "# AttributeError"
+   ],
+   "note": "Vorisda __slots__ bo'lmasa — __dict__ qaytadi, tejash yo'qoladi"
+  },
+  {
+   "type": "bullets",
+   "dur": 4.8,
+   "title": "Esda tuting",
+   "items": [
+    "__slots__ → __dict__ yo'q: xotira kam, yangi atribut qo'shib bo'lmaydi",
+    "Millionlab kichik obyekt uchun — har klass uchun emas",
+    "Merosda har klass o'z __slots__ ini yozsin"
+   ]
+  },
+  {
+   "type": "cta",
+   "dur": 2.6,
+   "title": "Saqlab qo'ying",
+   "lines": [
+    "Seriya: Python o'rta daraja #17",
+    "__slots__ va xotira"
+   ],
+   "box_title": "Obuna bo'ling",
+   "box_text": "Dasturlash  ·  SQL  ·  Flutter",
+   "footer": [
+    "Izohda: __slots__ li klassga",
+    "weakref kerak bo'lsa nima qilasiz?"
+   ]
+  }
+ ]
+}
