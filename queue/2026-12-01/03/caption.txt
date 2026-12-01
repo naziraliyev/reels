@@ -1,0 +1,12 @@
+3 ta API so'rov: 3 soniya o'rniga 1 soniya — asyncio bilan! ⚡
+Seriya: Python o'rta daraja #19 — asyncio
+✅ await — kutish paytida event loop boshqa vazifaga o'tadi (hammasi 1 thread'da)
+✅ Ketma-ket await → 3.0 s, asyncio.gather(...) → 1.0 s, natija tartibi saqlanadi: [10, 20, 30]
+✅ yukla(1) chaqirilganda ISHLAMAYDI — faqat coroutine obyekt qaytadi (await/gather kerak)
+✅ Ko'p so'rov: asyncio.Semaphore(10) bilan bir vaqtdagi sonini cheklang
+⚠️ async ichida time.sleep / requests — butun loop to'xtaydi → asyncio.sleep, httpx/aiohttp yoki asyncio.to_thread
+📌 Saqlab qo'ying — "async vs threading" intervyuda ko'p so'raladi.
+💬 Savol: gather'dagi 3 so'rovdan bittasi xato bersa, qolganlari nima bo'ladi? Izohga yozing!
+👉 Har kuni Dasturlash, SQL va Flutter bo'yicha darslar — obuna bo'ling!
+
+#python #asyncio #async #pythonintervyu #backend #concurrency #dasturlash #dasturchi #pythonuz #uzbekistan

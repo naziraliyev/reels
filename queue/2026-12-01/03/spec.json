@@ -1,0 +1,150 @@
+{
+ "topic": "python-asyncio-gather-event-loop",
+ "lang": "python",
+ "accent": "#38bdf8",
+ "caption": "3 ta API so'rov: 3 soniya o'rniga 1 soniya — asyncio bilan! ⚡\nSeriya: Python o'rta daraja #19 — asyncio\n✅ await — kutish paytida event loop boshqa vazifaga o'tadi (hammasi 1 thread'da)\n✅ Ketma-ket await → 3.0 s, asyncio.gather(...) → 1.0 s, natija tartibi saqlanadi: [10, 20, 30]\n✅ yukla(1) chaqirilganda ISHLAMAYDI — faqat coroutine obyekt qaytadi (await/gather kerak)\n✅ Ko'p so'rov: asyncio.Semaphore(10) bilan bir vaqtdagi sonini cheklang\n⚠️ async ichida time.sleep / requests — butun loop to'xtaydi → asyncio.sleep, httpx/aiohttp yoki asyncio.to_thread\n📌 Saqlab qo'ying — \"async vs threading\" intervyuda ko'p so'raladi.\n💬 Savol: gather'dagi 3 so'rovdan bittasi xato bersa, qolganlari nima bo'ladi? Izohga yozing!\n👉 Har kuni Dasturlash, SQL va Flutter bo'yicha darslar — obuna bo'ling!\n\n#python #asyncio #async #pythonintervyu #backend #concurrency #dasturlash #dasturchi #pythonuz #uzbekistan",
+ "scenes": [
+  {
+   "type": "hook",
+   "dur": 3.2,
+   "title": "Python o'rta daraja",
+   "lines": [
+    "3 ta API so'rov:",
+    "3 s mi yoki 1 s?"
+   ],
+   "sub": "asyncio va event loop",
+   "footer": "Real ish va intervyu · 40 soniyada"
+  },
+  {
+   "type": "text",
+   "dur": 5.4,
+   "title": "Tushuncha: event loop",
+   "lines": [
+    "async def chaqirilsa — darhol ishlamaydi, coroutine obyekt qaytadi.",
+    "await kutayotganda event loop boshqa coroutine'ni ishlatadi.",
+    "Hammasi 1 thread'da — tarmoq/disk kutishda foydali."
+   ]
+  },
+  {
+   "type": "code",
+   "dur": 6.4,
+   "title": "Ketma-ket await",
+   "desc": [
+    "Har await oldingisi tugashini kutadi → 3 s"
+   ],
+   "code": [
+    "import asyncio, time",
+    "",
+    "async def yukla(n):",
+    "    await asyncio.sleep(1)  # tarmoq",
+    "    return n * 10",
+    "",
+    "async def main():",
+    "    a = await yukla(1)",
+    "    b = await yukla(2)",
+    "    c = await yukla(3)",
+    "    print(a, b, c)",
+    "",
+    "asyncio.run(main())"
+   ],
+   "out_title": "Natija:",
+   "out": [
+    "~10 20 30   → 3.0 s"
+   ]
+  },
+  {
+   "type": "code",
+   "dur": 5.6,
+   "title": "asyncio.gather: 1 s",
+   "desc": [
+    "Uchalasi birga boshlanadi, kutish",
+    "vaqtlari ustma-ust tushadi"
+   ],
+   "code": [
+    "async def main():",
+    "    natija = await asyncio.gather(",
+    "        yukla(1), yukla(2), yukla(3))",
+    "    print(natija)",
+    "",
+    "asyncio.run(main())"
+   ],
+   "out_title": "Natija (tartib saqlanadi):",
+   "out": [
+    "~[10, 20, 30]   → 1.0 s"
+   ]
+  },
+  {
+   "type": "code",
+   "dur": 6.4,
+   "title": "Amaliy: 100 ta so'rov, limit 10",
+   "desc": [
+    "Semaphore serverni ortiqcha yuklamaydi"
+   ],
+   "code": [
+    "sem = asyncio.Semaphore(10)",
+    "",
+    "async def ol(url):",
+    "    async with sem:     # bir vaqtda ≤ 10",
+    "        await asyncio.sleep(1)  # tarmoq",
+    "        return url",
+    "",
+    "async def main():",
+    "    urls = [f\"/api/{i}\" for i in range(100)]",
+    "    res = await asyncio.gather(",
+    "        *(ol(u) for u in urls))",
+    "    print(len(res))"
+   ],
+   "out_title": "Natija:",
+   "out": [
+    "~100   → 10.0 s (100 s emas)"
+   ]
+  },
+  {
+   "type": "compare",
+   "dur": 5.6,
+   "title": "Ko'p uchraydigan xato",
+   "bad_label": "Bloklovchi chaqiruv",
+   "bad": [
+    "async def yukla(n):",
+    "    time.sleep(1)",
+    "    # requests.get(...) ham",
+    "    return n",
+    "# gather(...) → 3.0 s!"
+   ],
+   "good_label": "Loop'ni bo'shatadi",
+   "good": [
+    "await asyncio.sleep(1)",
+    "# httpx / aiohttp",
+    "await asyncio.to_thread(",
+    "    eski_funksiya)",
+    "# gather(...) → 1.0 s"
+   ],
+   "note": "time.sleep loop'ni to'xtatadi — boshqa vazifalar ham kutadi"
+  },
+  {
+   "type": "bullets",
+   "dur": 4.8,
+   "title": "Esda tuting",
+   "items": [
+    "1 thread: await kutganda loop boshqa vazifaga o'tadi",
+    "Parallel kutish: asyncio.gather (tartib saqlanadi)",
+    "async ichida bloklovchi kod yo'q: time.sleep, requests"
+   ]
+  },
+  {
+   "type": "cta",
+   "dur": 2.6,
+   "title": "Saqlab qo'ying",
+   "lines": [
+    "Seriya: Python o'rta daraja #19",
+    "asyncio va event loop"
+   ],
+   "box_title": "Obuna bo'ling",
+   "box_text": "Dasturlash  ·  SQL  ·  Flutter",
+   "footer": [
+    "Izohda: gather'da 1 so'rov xato",
+    "bersa — qolganlari nima bo'ladi?"
+   ]
+  }
+ ]
+}
