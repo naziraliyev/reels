@@ -1,0 +1,11 @@
+except ... as e dan keyin print(e) — "salom", xato matni yoki NameError? 🤯
+Seriya: Python o'rta daraja #18 — except as e qayerga yo'qoladi?
+✅ Javob: NameError! except bloki tugashi bilan Python e ni O'ZI o'chiradi (del e)
+✅ Nega: e.__traceback__ → frame → lokal o'zgaruvchilar → yana e. Bu aylana havola xotirani GC'gacha ushlab turadi
+✅ Hatto oldin e = "salom" bo'lgan bo'lsa ham — u ham yo'qoladi
+⚠️ Xatoni keyin ishlatmoqchimisiz? Blok ichida boshqa o'zgaruvchiga saqlang: xato = e
+📌 Saqlab qo'ying — retry va log kodida aynan shu xato ko'p uchraydi.
+💬 Savol: funksiya ichida except'dan keyin print(e) qilsak qaysi xato chiqadi? Izohga yozing!
+👉 Har kuni Dasturlash, SQL va Flutter bo'yicha darslar — obuna bo'ling!
+
+#python #pythonintervyu #pythonuz #dasturlash #dasturchi #backend #programming #coding #intervyu #uzbekistan

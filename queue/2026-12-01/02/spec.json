@@ -1,0 +1,145 @@
+{
+ "topic": "python-except-as-e-deleted-nameerror",
+ "lang": "python",
+ "accent": "#4ade80",
+ "caption": "except ... as e dan keyin print(e) — \"salom\", xato matni yoki NameError? 🤯\nSeriya: Python o'rta daraja #18 — except as e qayerga yo'qoladi?\n✅ Javob: NameError! except bloki tugashi bilan Python e ni O'ZI o'chiradi (del e)\n✅ Nega: e.__traceback__ → frame → lokal o'zgaruvchilar → yana e. Bu aylana havola xotirani GC'gacha ushlab turadi\n✅ Hatto oldin e = \"salom\" bo'lgan bo'lsa ham — u ham yo'qoladi\n⚠️ Xatoni keyin ishlatmoqchimisiz? Blok ichida boshqa o'zgaruvchiga saqlang: xato = e\n📌 Saqlab qo'ying — retry va log kodida aynan shu xato ko'p uchraydi.\n💬 Savol: funksiya ichida except'dan keyin print(e) qilsak qaysi xato chiqadi? Izohga yozing!\n👉 Har kuni Dasturlash, SQL va Flutter bo'yicha darslar — obuna bo'ling!\n\n#python #pythonintervyu #pythonuz #dasturlash #dasturchi #backend #programming #coding #intervyu #uzbekistan",
+ "scenes": [
+  {
+   "type": "hook",
+   "dur": 3.2,
+   "title": "Python intervyu",
+   "lines": [
+    "except ... as e:",
+    "print(e) → ?"
+   ],
+   "sub": "\"salom\", xato matni yoki NameError?",
+   "footer": "Javobni 3 soniyada toping"
+  },
+  {
+   "type": "code",
+   "dur": 6.0,
+   "title": "Natija nima?",
+   "desc": [
+    "e oldin \"salom\" edi, keyin xato ushlandi"
+   ],
+   "code": [
+    "e = \"salom\"",
+    "try:",
+    "    1 / 0",
+    "except ZeroDivisionError as e:",
+    "    print(\"ushlandi:\", e)",
+    "",
+    "print(e)"
+   ],
+   "out_title": "A) salom   B) division by zero   C) NameError",
+   "out": [
+    "~ushlandi: division by zero",
+    "!NameError: name 'e' is not defined"
+   ]
+  },
+  {
+   "type": "code",
+   "dur": 6.2,
+   "title": "Javob C: NameError",
+   "desc": [
+    "Ichkarida except bloki aslida shunday ishlaydi"
+   ],
+   "code": [
+    "except ZeroDivisionError as e:",
+    "    try:",
+    "        print(\"ushlandi:\", e)",
+    "    finally:",
+    "        del e   # avtomatik"
+   ],
+   "out_title": "Natija:",
+   "out": [
+    "~blok tugadi → e yo'q",
+    "!eski \"salom\" ham yo'qoldi"
+   ]
+  },
+  {
+   "type": "text",
+   "dur": 5.8,
+   "title": "Nega?",
+   "lines": [
+    "Xato o'z traceback'ini saqlaydi: e.__traceback__ → frame.",
+    "Frame esa lokal o'zgaruvchilarni — demak e ni ham saqlaydi.",
+    "Aylana havola xotirani GC'gacha ushlaydi — shuning uchun del e."
+   ]
+  },
+  {
+   "type": "code",
+   "dur": 6.4,
+   "title": "Amaliy: retry",
+   "desc": [
+    "Oxirgi xatoni saqlash — boshqa o'zgaruvchiga"
+   ],
+   "code": [
+    "def ulan(n):",
+    "    raise ConnectionError(f\"urinish {n}\")",
+    "",
+    "oxirgi = None",
+    "for n in range(1, 4):",
+    "    try:",
+    "        ulan(n)",
+    "        break",
+    "    except ConnectionError as e:",
+    "        oxirgi = e   # saqlaymiz",
+    "",
+    "print(\"oxirgi xato:\", oxirgi)"
+   ],
+   "out_title": "Natija:",
+   "out": [
+    "~oxirgi xato: urinish 3"
+   ]
+  },
+  {
+   "type": "compare",
+   "dur": 5.2,
+   "title": "Ko'p uchraydigan xato",
+   "bad_label": "blokdan keyin e",
+   "bad": [
+    "try:",
+    "    n = int(s)",
+    "except ValueError as e:",
+    "    n = 0",
+    "log(e)  # NameError!"
+   ],
+   "good_label": "to'g'ri",
+   "good": [
+    "xato = None",
+    "try:",
+    "    n = int(s)",
+    "except ValueError as e:",
+    "    n, xato = 0, e",
+    "if xato: log(xato)"
+   ],
+   "note": "Xatoni blok ichida ishlating yoki saqlang"
+  },
+  {
+   "type": "bullets",
+   "dur": 4.1,
+   "title": "Esda tuting",
+   "items": [
+    "except ... as e — e faqat blok ichida yashaydi",
+    "Blok tugashi bilan Python del e qiladi",
+    "Keyin kerak bo'lsa: xato = e"
+   ]
+  },
+  {
+   "type": "cta",
+   "dur": 2.6,
+   "title": "Saqlab qo'ying",
+   "lines": [
+    "Seriya: Python o'rta daraja #18",
+    "except as e qayerga yo'qoladi?"
+   ],
+   "box_title": "Obuna bo'ling",
+   "box_text": "Dasturlash  ·  SQL  ·  Flutter",
+   "footer": [
+    "Izohda: funksiya ichida bo'lsa",
+    "qaysi xato chiqadi?"
+   ]
+  }
+ ]
+}
