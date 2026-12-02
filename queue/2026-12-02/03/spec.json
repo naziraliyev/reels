@@ -1,0 +1,129 @@
+{
+ "topic": "dart-extension-methods-static-dispatch",
+ "lang": "dart",
+ "accent": "#facc15",
+ "caption": "String'ga o'z metodingizni qo'shish — klass kodini o'zgartirmasdan? 🧩\nSeriya: Flutter/Dart middle #4 — extension methods\n✅ extension StringX on String { ... } — mavjud turga (String, int, BuildContext) metod va getter qo'shadi\n✅ Ichida bu oddiy statik funksiya: 'ali'.bosh → StringX('ali').bosh. Kompilyator o'zgaruvchi TURIGA qarab tanlaydi\n✅ Amaliy: context.theme, context.eni, context.xabar('Saqlandi') — Flutter kodi ancha qisqaradi\n⚠️ dynamic s = 'ali'; s.bosh → NoSuchMethodError. Tur noma'lum bo'lsa extension ishlamaydi\n⚠️ Nomi bir xil bo'lsa klassning o'z metodi ustun: extension'dagi length hech qachon chaqirilmaydi\n📌 Saqlab qo'ying — Flutter intervyusida \"extension qanday ishlaydi?\" deb so'rashadi.\n💬 Savol: int'ga qanday extension yozardingiz? Izohga yozing!\n👉 Har kuni Dasturlash, SQL va Flutter bo'yicha darslar — obuna bo'ling!\n\n#dart #flutter #flutterdev #flutteruz #dart3 #extension #mobiledev #dasturlash #dasturchi #programmalash #uzbekistan",
+ "scenes": [
+  {
+   "type": "hook",
+   "dur": 3.5,
+   "title": "Dart middle",
+   "lines": [
+    "String'ga o'z metodingiz —",
+    "klassni o'zgartirmasdan?"
+   ],
+   "sub": "extension methods qanday ishlaydi",
+   "footer": "Flutter intervyusida ko'p so'raladi"
+  },
+  {
+   "type": "text",
+   "dur": 6,
+   "title": "extension nima?",
+   "lines": [
+    "Mavjud turga (String, int, BuildContext) yangi metod yoki getter qo'shadi. Voris klass kerak emas.",
+    "Ichida — oddiy statik funksiya: 'ali'.bosh → StringX('ali').bosh",
+    "Kompilyator o'zgaruvchi TURIGA qarab tanlaydi."
+   ]
+  },
+  {
+   "type": "code",
+   "dur": 7.5,
+   "title": "String'ga 2 ta getter",
+   "desc": [
+    "this — metod chaqirilgan satr"
+   ],
+   "code": [
+    "extension StringX on String {",
+    "  String get bosh => isEmpty",
+    "      ? this",
+    "      : this[0].toUpperCase() + substring(1);",
+    "  bool get emailmi =>",
+    "      contains('@') && contains('.');",
+    "}",
+    "",
+    "void main() {",
+    "  print('ali'.bosh);",
+    "  print('ali@mail.uz'.emailmi);",
+    "}"
+   ],
+   "out_title": "Natija:",
+   "out": [
+    "Ali",
+    "true"
+   ]
+  },
+  {
+   "type": "code",
+   "dur": 8,
+   "title": "Amaliy: Flutter context",
+   "desc": [
+    "Har ekranda takrorlanadigan kodni qisqartiramiz"
+   ],
+   "code": [
+    "extension ContextX on BuildContext {",
+    "  ThemeData get theme => Theme.of(this);",
+    "  double get eni =>",
+    "      MediaQuery.sizeOf(this).width;",
+    "  void xabar(String t) =>",
+    "      ScaffoldMessenger.of(this).showSnackBar(",
+    "        SnackBar(content: Text(t)),",
+    "      );",
+    "}",
+    "",
+    "// build() ichida:",
+    "onPressed: () => context.xabar('Saqlandi'),"
+   ],
+   "out_title": "Oldin → keyin:",
+   "out": [
+    "~Theme.of(context) → context.theme",
+    "~MediaQuery.sizeOf(context).width",
+    "~      → context.eni"
+   ]
+  },
+  {
+   "type": "compare",
+   "dur": 7,
+   "title": "Ko'p uchraydigan xato",
+   "bad_label": "dynamic → runtime xato",
+   "bad": [
+    "dynamic s = 'ali';",
+    "print(s.bosh);",
+    "!NoSuchMethodError: Class 'String'",
+    "!has no instance getter 'bosh'"
+   ],
+   "good_label": "Tur ma'lum → extension topiladi",
+   "good": [
+    "String s = 'ali';           // yoki var",
+    "print(s.bosh);              // Ali",
+    "dynamic d = 'vali';",
+    "print((d as String).bosh);  // Vali"
+   ],
+   "note": "extension obyektga hech narsa qo'shmaydi — tanlov kompilyatsiyada"
+  },
+  {
+   "type": "bullets",
+   "dur": 5,
+   "title": "Esda tuting",
+   "items": [
+    "extension — mavjud turga metod qo'shadi, klass o'zgarmaydi",
+    "Statik: o'zgaruvchi turiga qarab tanlanadi — dynamic'da ishlamaydi",
+    "Nomi bir xil bo'lsa — klassning o'z metodi ustun"
+   ]
+  },
+  {
+   "type": "cta",
+   "dur": 3,
+   "title": "Saqlab qo'ying",
+   "lines": [
+    "Seriya: Flutter/Dart middle #4",
+    "extension = statik funksiya"
+   ],
+   "box_title": "Obuna bo'ling",
+   "box_text": "Dasturlash  ·  SQL  ·  Flutter",
+   "footer": [
+    "Izohga yozing: int'ga qanday",
+    "extension yozardingiz?"
+   ]
+  }
+ ]
+}

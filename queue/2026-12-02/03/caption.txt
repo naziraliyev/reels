@@ -1,0 +1,12 @@
+String'ga o'z metodingizni qo'shish — klass kodini o'zgartirmasdan? 🧩
+Seriya: Flutter/Dart middle #4 — extension methods
+✅ extension StringX on String { ... } — mavjud turga (String, int, BuildContext) metod va getter qo'shadi
+✅ Ichida bu oddiy statik funksiya: 'ali'.bosh → StringX('ali').bosh. Kompilyator o'zgaruvchi TURIGA qarab tanlaydi
+✅ Amaliy: context.theme, context.eni, context.xabar('Saqlandi') — Flutter kodi ancha qisqaradi
+⚠️ dynamic s = 'ali'; s.bosh → NoSuchMethodError. Tur noma'lum bo'lsa extension ishlamaydi
+⚠️ Nomi bir xil bo'lsa klassning o'z metodi ustun: extension'dagi length hech qachon chaqirilmaydi
+📌 Saqlab qo'ying — Flutter intervyusida "extension qanday ishlaydi?" deb so'rashadi.
+💬 Savol: int'ga qanday extension yozardingiz? Izohga yozing!
+👉 Har kuni Dasturlash, SQL va Flutter bo'yicha darslar — obuna bo'ling!
+
+#dart #flutter #flutterdev #flutteruz #dart3 #extension #mobiledev #dasturlash #dasturchi #programmalash #uzbekistan
