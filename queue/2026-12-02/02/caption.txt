@@ -1,0 +1,11 @@
+{True: "ha", 1: "bir", 1.0: "bir nuqta"} — dict'da nechta kalit qoladi? 🤯
+Seriya: Python o'rta daraja #21 — dict kalitlari tuzog'i
+✅ Javob: 1 ta! Natija {True: 'bir nuqta'}
+✅ Nega: bool — int'ning vorisi. True == 1 == 1.0 va hash(True) == hash(1) == hash(1.0) == 1 → dict uchun bu BITTA kalit
+✅ Kalit birinchisi (True) qoladi, qiymat esa oxirgisi ('bir nuqta') bilan almashadi
+⚠️ Aralash ma'lumotda Counter([1, True, 1.0]) → Counter({1: 3}) — 3 xil qiymat bitta bo'lib sanaladi. Tur muhim bo'lsa kalitga turni qo'shing: (type(x).__name__, x)
+📌 Saqlab qo'ying — intervyuda va JSON bilan ishlashda aynan shu chiqadi.
+💬 Savol: {0: "a", False: "b", 0.0: "c"} — natija nima? Izohga yozing!
+👉 Har kuni Dasturlash, SQL va Flutter bo'yicha darslar — obuna bo'ling!
+
+#python #pythonintervyu #pythonuz #dasturlash #dasturchi #backend #programming #coding #intervyu #uzbekistan
