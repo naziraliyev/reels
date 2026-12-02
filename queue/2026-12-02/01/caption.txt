@@ -1,0 +1,12 @@
+groupby ishlatdingiz — "non" 2 marta chiqdi? 🤯 Python o'rta daraja dars
+Seriya: Python o'rta daraja #20 — itertools.groupby
+✅ groupby FAQAT ketma-ket turgan teng kalitlarni guruhlaydi: "aaabbcaa" → a 3, b 2, c 1, a 2
+✅ Nega: bitta o'tishda ishlaydi, faqat oldingi kalit bilan solishtiradi → O(n), xotira O(1), fayl/stream uchun qulay
+✅ To'liq guruhlash: avval shu key bilan sorted → groupby(sorted(d, key=key), key=key) → non 8, sut 2
+⚠️ Xato: dict(groupby(...)) → guruhlar bo'sh {'a': [], 'b': []} — guruh iteratori darhol list(g) qilinsin
+💡 Tartib muhim bo'lmasa va ma'lumot kichik — defaultdict(list) ham yaxshi variant
+📌 Saqlab qo'ying — hisobot va log tahlilida juda kerak bo'ladi.
+💬 Savol: groupby("mississippi") nechta guruh qaytaradi? Izohga yozing!
+👉 Har kuni Dasturlash, SQL va Flutter bo'yicha darslar — obuna bo'ling!
+
+#python #itertools #groupby #pythonintervyu #backend #dataanalysis #dasturlash #dasturchi #pythonuz #uzbekistan

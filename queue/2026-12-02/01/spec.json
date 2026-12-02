@@ -1,0 +1,153 @@
+{
+ "topic": "python-itertools-groupby-sorted-consecutive",
+ "lang": "python",
+ "accent": "#a78bfa",
+ "caption": "groupby ishlatdingiz — \"non\" 2 marta chiqdi? 🤯 Python o'rta daraja dars\nSeriya: Python o'rta daraja #20 — itertools.groupby\n✅ groupby FAQAT ketma-ket turgan teng kalitlarni guruhlaydi: \"aaabbcaa\" → a 3, b 2, c 1, a 2\n✅ Nega: bitta o'tishda ishlaydi, faqat oldingi kalit bilan solishtiradi → O(n), xotira O(1), fayl/stream uchun qulay\n✅ To'liq guruhlash: avval shu key bilan sorted → groupby(sorted(d, key=key), key=key) → non 8, sut 2\n⚠️ Xato: dict(groupby(...)) → guruhlar bo'sh {'a': [], 'b': []} — guruh iteratori darhol list(g) qilinsin\n💡 Tartib muhim bo'lmasa va ma'lumot kichik — defaultdict(list) ham yaxshi variant\n📌 Saqlab qo'ying — hisobot va log tahlilida juda kerak bo'ladi.\n💬 Savol: groupby(\"mississippi\") nechta guruh qaytaradi? Izohga yozing!\n👉 Har kuni Dasturlash, SQL va Flutter bo'yicha darslar — obuna bo'ling!\n\n#python #itertools #groupby #pythonintervyu #backend #dataanalysis #dasturlash #dasturchi #pythonuz #uzbekistan",
+ "scenes": [
+  {
+   "type": "hook",
+   "dur": 3.2,
+   "title": "Python o'rta daraja",
+   "lines": [
+    "groupby: nega \"non\"",
+    "2 marta chiqdi?"
+   ],
+   "sub": "itertools.groupby qanday ishlaydi",
+   "footer": "Real ish va intervyu · 40 soniyada"
+  },
+  {
+   "type": "code",
+   "dur": 6.2,
+   "title": "Faqat KETMA-KET tenglar",
+   "desc": [
+    "Teng kalitlar yonma-yon tursa — 1 guruh.",
+    "Oxirgi \"aa\" — alohida guruh!"
+   ],
+   "code": [
+    "from itertools import groupby",
+    "",
+    "s = \"aaabbcaa\"",
+    "print([(k, len(list(g)))",
+    "       for k, g in groupby(s)])"
+   ],
+   "out_title": "Natija:",
+   "out": [
+    "~[('a', 3), ('b', 2), ('c', 1), ('a', 2)]"
+   ]
+  },
+  {
+   "type": "code",
+   "dur": 6.6,
+   "title": "Tuzoq: tartiblanmagan ro'yxat",
+   "desc": [
+    "Nega: groupby faqat OLDINGI kalit bilan",
+    "solishtiradi (1 o'tish, O(n), xotira O(1))"
+   ],
+   "code": [
+    "sotuv = [(\"non\", 3), (\"sut\", 2), (\"non\", 5)]",
+    "",
+    "for k, g in groupby(sotuv,",
+    "                    key=lambda x: x[0]):",
+    "    print(k, [n for _, n in g])"
+   ],
+   "out_title": "Natija:",
+   "out": [
+    "~non [3]",
+    "~sut [2]",
+    "~non [5]"
+   ]
+  },
+  {
+   "type": "code",
+   "dur": 6.2,
+   "title": "To'g'ri: avval sorted",
+   "desc": [
+    "Bir xil key bilan tartiblang"
+   ],
+   "code": [
+    "from operator import itemgetter",
+    "",
+    "key = itemgetter(0)",
+    "for k, g in groupby(sorted(sotuv, key=key),",
+    "                    key=key):",
+    "    print(k, sum(n for _, n in g))"
+   ],
+   "out_title": "Natija:",
+   "out": [
+    "~non 8",
+    "~sut 2"
+   ]
+  },
+  {
+   "type": "code",
+   "dur": 6.2,
+   "title": "Amaliy: log sanasi bo'yicha",
+   "desc": [
+    "Log allaqachon vaqt bo'yicha tartibda —",
+    "sort shart emas, katta faylda ham tez"
+   ],
+   "code": [
+    "kun = itemgetter(\"sana\")",
+    "loglar = [",
+    "    {\"sana\": \"12-01\", \"kod\": 200},",
+    "    {\"sana\": \"12-01\", \"kod\": 500},",
+    "    {\"sana\": \"12-02\", \"kod\": 200},",
+    "]",
+    "for sana, g in groupby(loglar, key=kun):",
+    "    print(sana, sum(1 for _ in g))"
+   ],
+   "out_title": "Natija:",
+   "out": [
+    "~12-01 2",
+    "~12-02 1"
+   ]
+  },
+  {
+   "type": "compare",
+   "dur": 5.6,
+   "title": "Ko'p uchraydigan xato",
+   "bad_label": "Guruh keyin o'qiladi",
+   "bad": [
+    "d = dict(groupby(",
+    "        sorted(\"abab\")))",
+    "{k: list(v)",
+    " for k, v in d.items()}",
+    "# {'a': [], 'b': []}"
+   ],
+   "good_label": "Darhol list(g)",
+   "good": [
+    "d = {k: list(g)",
+    "     for k, g in groupby(",
+    "         sorted(\"abab\"))}",
+    "",
+    "# {'a': ['a','a'], ...}"
+   ],
+   "note": "Guruhlar bitta umumiy iteratorni o'qiydi — keyingi qadamda bo'shab qoladi"
+  },
+  {
+   "type": "bullets",
+   "dur": 4.6,
+   "title": "Esda tuting",
+   "items": [
+    "groupby faqat ketma-ket teng kalitlarni yig'adi",
+    "To'liq guruhlash: avval sorted (bir xil key)",
+    "Guruhni darhol ishlating yoki list(g) qiling"
+   ]
+  },
+  {
+   "type": "cta",
+   "dur": 2.6,
+   "title": "Saqlab qo'ying",
+   "lines": [
+    "Seriya: Python o'rta daraja #20",
+    "itertools.groupby"
+   ],
+   "box_title": "Obuna bo'ling",
+   "box_text": "Dasturlash  ·  SQL  ·  Flutter",
+   "footer": [
+    "Izohda: groupby(\"mississippi\")",
+    "nechta guruh qaytaradi?"
+   ]
+  }
+ ]
+}
