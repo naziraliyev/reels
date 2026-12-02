@@ -1,0 +1,12 @@
+Indeks (mijoz_id, sana) bor — WHERE sana = ... tez ishlaydimi? 🤔 SQL intervyu savoli
+Seriya: SQL o'rta daraja #5 — kompozit indeks
+✅ Javob: A — 1 va 3 indeksdan foydalanadi, 2 — yo'q (Seq Scan)
+🔎 Nega: indeks avval mijoz_id, keyin har mijoz ichida sana bo'yicha tartiblangan (telefon kitobi: familiya → ism). Faqat sana bo'yicha qidirsangiz — boshlanish nuqtasi yo'q.
+💡 WHERE ichidagi tartib muhim emas (3-so'rov ishlaydi), indeksdagi tartib muhim.
+⚠️ Kompozit indeks tuzish qoidasi: avval tenglik (=) ustunlari, keyin oraliq (>, <, BETWEEN).
+ℹ️ PostgreSQL 18 va MySQL 8 da "skip scan" bor, lekin u faqat 1-ustun qiymatlari kam bo'lganda yordam beradi — bunga tayanmang, EXPLAIN bilan tekshiring.
+📌 Saqlab qo'ying — indeks loyihalashda eng ko'p beriladigan savol.
+💬 Savol: INDEX (a, b, c) — WHERE a = 1 AND c = 3 da indeksning qaysi qismi ishlaydi? Izohga yozing!
+👉 Har kuni Dasturlash, SQL va Flutter bo'yicha darslar — obuna bo'ling!
+
+#sql #sqlintervyu #postgresql #mysql #database #indeks #explain #backend #dasturlash #dasturchi #it #uzbekistan
