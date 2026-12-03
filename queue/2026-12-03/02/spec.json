@@ -1,0 +1,137 @@
+{
+ "topic": "python-exceptiongroup-except-star-taskgroup",
+ "lang": "python",
+ "accent": "#a78bfa",
+ "caption": "2 ta xato BIRDAN chiqdi — qaysi except ushlaydi? 🤯 Python o'rta daraja dars\nSeriya: Python o'rta daraja #23 — ExceptionGroup va except* (Python 3.11+)\n✅ ExceptionGroup(\"xabar\", [xato1, xato2]) — bir nechta xatoni bitta paketda tashlaydi (eg.exceptions)\n✅ Oddiy except ValueError paket ichiga qaramaydi → xato ushlanmaydi\n✅ except* ValueError — paketdan faqat o'z turini ajratib oladi; bir nechta except* blok ketma-ket ISHLAYDI\n💡 Amaliy: asyncio.TaskGroup 2 ta task yiqilsa — ExceptionGroup; forma validatsiyada barcha xatolarni birdan qaytarish\n⚠️ Ushlanmagan turlar paketda qolib qayta ko'tariladi → oxirida except* Exception; except va except* bitta try'da — SyntaxError\n📌 Saqlab qo'ying — asyncio bilan ishlasangiz albatta kerak bo'ladi.\n💬 Savol: try: raise ValueError(\"x\") / except* ValueError as eg: print(type(eg)) — nima chiqadi? Izohga yozing!\n👉 Har kuni Dasturlash, SQL va Flutter bo'yicha darslar — obuna bo'ling!\n\n#python #pythonintervyu #asyncio #exceptions #backend #dasturlash #dasturchi #pythonuz #programmalash #uzbekistan",
+ "scenes": [
+  {
+   "type": "hook",
+   "dur": 3.3,
+   "title": "Python o'rta daraja",
+   "lines": [
+    "2 ta xato birdan —",
+    "qaysi except ushlaydi?"
+   ],
+   "sub": "ExceptionGroup va except* (3.11+)",
+   "footer": "asyncio va intervyu · 35 soniyada"
+  },
+  {
+   "type": "code",
+   "dur": 6.2,
+   "title": "Tuzoq: oddiy except",
+   "desc": [
+    "ExceptionGroup — xatolar paketi.",
+    "except ValueError paket ichiga qaramaydi!"
+   ],
+   "code": [
+    "xatolar = [ValueError(\"ism bo'sh\"),",
+    "           TypeError(\"yosh int emas\")]",
+    "try:",
+    "    raise ExceptionGroup(\"forma\", xatolar)",
+    "except ValueError:",
+    "    print(\"ushlandi\")"
+   ],
+   "out_title": "Natija:",
+   "out": [
+    "!ExceptionGroup: forma (2 sub-exceptions)"
+   ]
+  },
+  {
+   "type": "code",
+   "dur": 6.6,
+   "title": "Yechim: except*",
+   "desc": [
+    "Har except* paketdan o'z turini oladi —",
+    "ikkala blok ham ishlaydi"
+   ],
+   "code": [
+    "try:",
+    "    raise ExceptionGroup(\"forma\", [",
+    "        ValueError(\"ism bo'sh\"),",
+    "        TypeError(\"yosh int emas\"),",
+    "        ValueError(\"email xato\")])",
+    "except* ValueError as eg:",
+    "    print(len(eg.exceptions), \"ta ValueError\")",
+    "except* TypeError as eg:",
+    "    print(eg.exceptions)"
+   ],
+   "out_title": "Natija:",
+   "out": [
+    "~2 ta ValueError",
+    "~(TypeError('yosh int emas'),)"
+   ]
+  },
+  {
+   "type": "code",
+   "dur": 7.4,
+   "title": "Amaliy: TaskGroup",
+   "desc": [
+    "2- va 3-task yiqildi —",
+    "TaskGroup ikkalasini paketda beradi"
+   ],
+   "code": [
+    "async def main():",
+    "    try:",
+    "        async with asyncio.TaskGroup() as tg:",
+    "            for n in (1, 2, 3):",
+    "                tg.create_task(yukla(n))",
+    "    except* ValueError as eg:",
+    "        print(\"Value:\", eg.exceptions)",
+    "    except* TimeoutError as eg:",
+    "        print(\"Timeout:\", eg.exceptions)"
+   ],
+   "out_title": "Natija:",
+   "out": [
+    "~Value: (ValueError(\"2: yomon ma'lumot\"),)",
+    "~Timeout: (TimeoutError(\"3: javob yo'q\"),)"
+   ]
+  },
+  {
+   "type": "compare",
+   "dur": 6.0,
+   "title": "Ko'p uchraydigan xato",
+   "bad_label": "Faqat bitta tur",
+   "bad": [
+    "except* ValueError:",
+    "    ...",
+    "# KeyError paketda",
+    "# qoldi → yana",
+    "# ko'tariladi!"
+   ],
+   "good_label": "Qolganini ham",
+   "good": [
+    "except* ValueError:",
+    "    ...",
+    "except* Exception as eg:",
+    "    log(eg.exceptions)",
+    ""
+   ],
+   "note": "except va except* bitta try'da aralashmaydi — SyntaxError"
+  },
+  {
+   "type": "bullets",
+   "dur": 4.8,
+   "title": "Esda tuting",
+   "items": [
+    "ExceptionGroup — bir nechta xato bitta paketda",
+    "except* o'z turini ajratadi, bir nechta blok ishlaydi",
+    "TaskGroup / validatsiya → except* + oxirida Exception"
+   ]
+  },
+  {
+   "type": "cta",
+   "dur": 2.8,
+   "title": "Saqlab qo'ying",
+   "lines": [
+    "Seriya: Python o'rta daraja #23",
+    "ExceptionGroup va except*"
+   ],
+   "box_title": "Obuna bo'ling",
+   "box_text": "Dasturlash  ·  SQL  ·  Flutter",
+   "footer": [
+    "Izohda: TaskGroup'ni",
+    "ishlatganmisiz?"
+   ]
+  }
+ ]
+}

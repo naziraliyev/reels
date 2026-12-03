@@ -1,0 +1,12 @@
+2 ta xato BIRDAN chiqdi — qaysi except ushlaydi? 🤯 Python o'rta daraja dars
+Seriya: Python o'rta daraja #23 — ExceptionGroup va except* (Python 3.11+)
+✅ ExceptionGroup("xabar", [xato1, xato2]) — bir nechta xatoni bitta paketda tashlaydi (eg.exceptions)
+✅ Oddiy except ValueError paket ichiga qaramaydi → xato ushlanmaydi
+✅ except* ValueError — paketdan faqat o'z turini ajratib oladi; bir nechta except* blok ketma-ket ISHLAYDI
+💡 Amaliy: asyncio.TaskGroup 2 ta task yiqilsa — ExceptionGroup; forma validatsiyada barcha xatolarni birdan qaytarish
+⚠️ Ushlanmagan turlar paketda qolib qayta ko'tariladi → oxirida except* Exception; except va except* bitta try'da — SyntaxError
+📌 Saqlab qo'ying — asyncio bilan ishlasangiz albatta kerak bo'ladi.
+💬 Savol: try: raise ValueError("x") / except* ValueError as eg: print(type(eg)) — nima chiqadi? Izohga yozing!
+👉 Har kuni Dasturlash, SQL va Flutter bo'yicha darslar — obuna bo'ling!
+
+#python #pythonintervyu #asyncio #exceptions #backend #dasturlash #dasturchi #pythonuz #programmalash #uzbekistan
