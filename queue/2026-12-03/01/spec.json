@@ -1,0 +1,158 @@
+{
+ "topic": "python-copy-vs-deepcopy-memo",
+ "lang": "python",
+ "accent": "#38bdf8",
+ "caption": "Nusxa oldingiz — lekin asl dict ham o'zgardi?! 🤯 Python o'rta daraja dars\nSeriya: Python o'rta daraja #22 — copy vs deepcopy\n✅ d.copy(), dict(d), {**d}, a[:], copy.copy — SAYOZ nusxa: yangi tashqi konteyner, ichidagi list/dict esa o'sha obyekt (havola)\n✅ copy.deepcopy — rekursiv: har bir ichki obyekt ham yangidan yaratiladi → a[0] is c[0] → False\n✅ Nega aylana havolada qotib qolmaydi: memo lug'ati (id → nusxa), har obyekt faqat 1 marta nusxalanadi\n⚠️ Xato: json.loads(json.dumps(x)) \"chuqur nusxa\" emas — tuple → list, int kalit → \"1\", set → TypeError\n💡 Standart sozlama / shablon dict'dan yangi obyekt yasashda doim deepcopy (yoki funksiya ichida yangidan yarating)\n📌 Saqlab qo'ying — intervyuda va real bug'larda juda ko'p chiqadi.\n💬 Savol: a = [[0] * 2] * 2; b = copy.deepcopy(a); b[0][0] = 1 — b nima bo'ladi? Izohga yozing!\n👉 Har kuni Dasturlash, SQL va Flutter bo'yicha darslar — obuna bo'ling!\n\n#python #pythonintervyu #deepcopy #backend #dasturlash #dasturchi #pythonuz #programmalash #it #uzbekistan",
+ "scenes": [
+  {
+   "type": "hook",
+   "dur": 3.2,
+   "title": "Python o'rta daraja",
+   "lines": [
+    "Nusxa oldim —",
+    "asl ham o'zgardi?!"
+   ],
+   "sub": "copy vs deepcopy: ichkarida nima bo'ladi",
+   "footer": "Real bug va intervyu · 40 soniyada"
+  },
+  {
+   "type": "code",
+   "dur": 6.2,
+   "title": "Tuzoq: shablondan nusxa",
+   "desc": [
+    "nom o'zgarmadi, lekin teglar",
+    "asl shablonda ham o'zgardi!"
+   ],
+   "code": [
+    "shablon = {\"nom\": \"Ali\", \"teglar\": [\"new\"]}",
+    "",
+    "user = shablon.copy()",
+    "user[\"nom\"] = \"Vali\"",
+    "user[\"teglar\"].append(\"vip\")",
+    "print(shablon)"
+   ],
+   "out_title": "Natija:",
+   "out": [
+    "~{'nom': 'Ali', 'teglar': ['new', 'vip']}"
+   ]
+  },
+  {
+   "type": "code",
+   "dur": 7.0,
+   "title": "Nega: sayoz vs chuqur",
+   "desc": [
+    "copy: yangi tashqi ro'yxat, ichi — o'sha",
+    "deepcopy: ichidagilar ham yangi obyekt"
+   ],
+   "code": [
+    "import copy",
+    "",
+    "a = [[1, 2], [3]]",
+    "b = copy.copy(a)",
+    "c = copy.deepcopy(a)",
+    "",
+    "print(a is b, a[0] is b[0])",
+    "print(a[0] is c[0])"
+   ],
+   "out_title": "Natija:",
+   "out": [
+    "~False True",
+    "~False"
+   ]
+  },
+  {
+   "type": "code",
+   "dur": 6.4,
+   "title": "Ichki mexanizm: memo",
+   "desc": [
+    "memo lug'ati: id → tayyor nusxa",
+    "Har obyekt 1 marta — sikl cheksiz emas"
+   ],
+   "code": [
+    "a = [1]",
+    "a.append(a)        # a ichida a",
+    "",
+    "b = copy.deepcopy(a)",
+    "print(b[1] is b)",
+    "print(b[1] is a)"
+   ],
+   "out_title": "Natija:",
+   "out": [
+    "~True",
+    "~False"
+   ]
+  },
+  {
+   "type": "code",
+   "dur": 6.4,
+   "title": "Amaliy: standart sozlama",
+   "desc": [
+    "Har user o'z nusxasini oladi —",
+    "STANDART buzilmaydi"
+   ],
+   "code": [
+    "STANDART = {\"til\": \"uz\", \"rollar\": [\"user\"]}",
+    "",
+    "def yangi_user(nom):",
+    "    u = copy.deepcopy(STANDART)",
+    "    u[\"nom\"] = nom",
+    "    return u",
+    "",
+    "a = yangi_user(\"Ali\")",
+    "a[\"rollar\"].append(\"admin\")",
+    "print(STANDART[\"rollar\"])"
+   ],
+   "out_title": "Natija:",
+   "out": [
+    "~['user']"
+   ]
+  },
+  {
+   "type": "compare",
+   "dur": 5.8,
+   "title": "Ko'p uchraydigan xato",
+   "bad_label": "JSON orqali \"nusxa\"",
+   "bad": [
+    "b = json.loads(",
+    "    json.dumps(a))",
+    "# (1, 2) → [1, 2]",
+    "# kalit 1 → \"1\"",
+    "# set → TypeError"
+   ],
+   "good_label": "copy.deepcopy",
+   "good": [
+    "b = copy.deepcopy(a)",
+    "",
+    "# turlar saqlanadi",
+    "# sikllar ham to'g'ri",
+    ""
+   ],
+   "note": "deepcopy sekinroq — faqat ichida o'zgaruvchan list/dict bo'lsa ishlating"
+  },
+  {
+   "type": "bullets",
+   "dur": 4.8,
+   "title": "Esda tuting",
+   "items": [
+    "copy.copy, d.copy(), a[:], {**d} — sayoz: ichkisi umumiy",
+    "deepcopy — rekursiv, memo bilan sikllar ham to'g'ri",
+    "Shablondan obyekt yasashda — deepcopy"
+   ]
+  },
+  {
+   "type": "cta",
+   "dur": 2.8,
+   "title": "Saqlab qo'ying",
+   "lines": [
+    "Seriya: Python o'rta daraja #22",
+    "copy vs deepcopy"
+   ],
+   "box_title": "Obuna bo'ling",
+   "box_text": "Dasturlash  ·  SQL  ·  Flutter",
+   "footer": [
+    "Izohda: deepcopy qachon",
+    "sizni qutqargan?"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+Nusxa oldingiz — lekin asl dict ham o'zgardi?! 🤯 Python o'rta daraja dars
+Seriya: Python o'rta daraja #22 — copy vs deepcopy
+✅ d.copy(), dict(d), {**d}, a[:], copy.copy — SAYOZ nusxa: yangi tashqi konteyner, ichidagi list/dict esa o'sha obyekt (havola)
+✅ copy.deepcopy — rekursiv: har bir ichki obyekt ham yangidan yaratiladi → a[0] is c[0] → False
+✅ Nega aylana havolada qotib qolmaydi: memo lug'ati (id → nusxa), har obyekt faqat 1 marta nusxalanadi
+⚠️ Xato: json.loads(json.dumps(x)) "chuqur nusxa" emas — tuple → list, int kalit → "1", set → TypeError
+💡 Standart sozlama / shablon dict'dan yangi obyekt yasashda doim deepcopy (yoki funksiya ichida yangidan yarating)
+📌 Saqlab qo'ying — intervyuda va real bug'larda juda ko'p chiqadi.
+💬 Savol: a = [[0] * 2] * 2; b = copy.deepcopy(a); b[0][0] = 1 — b nima bo'ladi? Izohga yozing!
+👉 Har kuni Dasturlash, SQL va Flutter bo'yicha darslar — obuna bo'ling!
+
+#python #pythonintervyu #deepcopy #backend #dasturlash #dasturchi #pythonuz #programmalash #it #uzbekistan
